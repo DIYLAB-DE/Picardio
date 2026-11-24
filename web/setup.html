@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Picardio · Setup</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/app.css">
+<script src="/texts.js" defer></script>
+<script src="/wifi.js" defer></script>
+<script src="/setup.js" defer></script>
+</head>
+<body>
+<div class="shell setup-shell">
+<header class="masthead"><div class="elbow" aria-hidden="true"></div><div class="brand"><h1>PICARDIO</h1><span>MAKE IT PLAY.</span></div><div class="header-band" aria-hidden="true"><i></i><b></b></div><span id="connection" role="status">Deutsch / English</span></header>
+<div class="workspace">
+<aside class="rail setup-rail" aria-hidden="true"><span class="setup-mark">SETUP</span><span class="setup-band"></span><div class="rail-fill"><span>02.8</span></div></aside>
+<main>
+<p id="preview" data-text="WebPreview" hidden></p>
+<div class="section-head"><span class="section-number">01</span><h2 data-text="WifiWizardTitle"></h2><span class="rule"></span></div>
+<section class="panel wifi-panel">
+<p id="setup-intro" data-text="WifiWizardHint"></p>
+<div class="language-options" role="group" data-label="Language"><button id="language-de" type="button">Deutsch</button><button id="language-en" type="button">English</button></div><p id="language-status" role="status"></p>
+<div class="wifi-mac">
+<label for="wifi-mac" data-text="WifiMac"></label>
+<p id="wifi-mac-hint" class="small" data-text="WifiMacHint"></p>
+<div class="wifi-mac-actions"><input id="wifi-mac" type="text" readonly spellcheck="false" aria-describedby="wifi-mac-hint"><button id="wifi-mac-copy" type="button" data-text="WifiMacCopy" disabled></button></div>
+<p id="wifi-mac-status" class="small" role="status" aria-live="polite"></p>
+</div>
+<div id="setup-fields">
+<div class="library-head setup-networks-head"><h3 data-text="WifiChoose"></h3><button class="compact" type="button" id="wifi-scan" data-text="WifiScan"></button></div>
+<p id="wifi-scan-status" class="small" role="status" aria-live="polite"></p><div id="wifi-networks" class="list network-list"></div>
+<form id="wifi-form" autocomplete="off">
+<details id="wifi-manual"><summary data-text="WifiManual"></summary><label for="wifi-ssid" data-text="WifiWebSsid"></label><input id="wifi-ssid" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"></details>
+<p id="wifi-selected" class="wifi-selected" hidden></p>
+<label for="wifi-password" data-text="WifiWebPassword"></label><input id="wifi-password" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false">
+<div class="editor-actions"><button type="button" id="wifi-show-password" aria-controls="wifi-password" data-text="WifiShowPassword"></button></div>
+<label class="replace" id="wifi-open-choice" hidden><input id="wifi-open" type="checkbox"><span data-text="WifiWebOpen"></span></label>
+<p id="wifi-warning" class="small wifi-warning" data-text="WifiSetupWarning" hidden></p>
+<div class="editor-actions"><button class="primary" type="submit" id="wifi-submit" data-text="WifiWebApply" disabled></button><button type="button" id="wifi-retry" data-text="WifiWebRetry" hidden></button></div>
+</form>
+</div>
+<p id="wifi-status" role="status" aria-live="polite"></p>
+<div id="setup-success" hidden><h3 id="wifi-restart" role="status" aria-live="polite"></h3><p data-text="WifiReadyHint"></p></div>
+<p id="wifi-remaining" class="small"></p>
+</section>
+</main></div>
+<footer><div class="footer-elbow" aria-hidden="true"></div><span>PICARDIO</span><span>MAKE IT PLAY.</span><div class="footer-band" aria-hidden="true"></div></footer>
+</div>
+</body></html>

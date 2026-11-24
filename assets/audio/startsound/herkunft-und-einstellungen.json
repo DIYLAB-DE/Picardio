@@ -1,0 +1,32 @@
+{
+  "stimme": "Brian - Deep, Resonant and Comforting",
+  "modell": "Eleven v4",
+  "datum": "2026-11-18",
+  "stabilitaet": 0.5,
+  "aehnlichkeit": 0.75,
+  "tempo_faktor": 0.9,
+  "bearbeitung": "ffmpeg atempo=0.9, Tonhöhe und Lautstärke unverändert.",
+  "dateien": [
+    {
+      "sprache": "de",
+      "prompt": "[calm] [Low, resonant voice, solemn and authoritative, very slow and deliberate] Picardio. [short pause] Alle Systeme bereit. [long pause] Zeit für Musik.",
+      "quelle": "ElevenLabs_2026-11-18T09_46_41_Brian - Deep, Resonant and Comforting_pvc_s50_sim75_v4.mp3",
+      "original": "originale/elevenlabs-brian-de.mp3",
+      "hoerfassung": "startsound-de.wav",
+      "sha256_original": "6017b5a15c91556939fb8927f8abcb656094c9dd26a38f3b4bda7953e0d39638",
+      "sha256_hoerfassung": "1d4ce6b9b73b43d8c6ff819e9cf2835069a31d7f6b709cc134f5988a060fe42b",
+      "text": "Picardio. Alle Systeme bereit. Zeit für Musik."
+    },
+    {
+      "sprache": "en",
+      "prompt": "[calm] [Low, resonant voice, solemn and authoritative, very slow and deliberate] Picardio. [short pause] All systems ready. [long pause] Time for music.",
+      "quelle": "ElevenLabs_2026-11-18T09_46_59_Brian - Deep, Resonant and Comforting_pvc_s50_sim75_v4.mp3",
+      "original": "originale/elevenlabs-brian-en.mp3",
+      "hoerfassung": "startsound-en.wav",
+      "sha256_original": "972749173d16340b27a534e58a86374cddcbd39bbfe5a78e55b63e2829e24c67",
+      "sha256_hoerfassung": "9192b3b29232b8a76545ff84a00de4f52c88e22a719babd772aef54480487b77",
+      "text": "Picardio. All systems ready. Time for music."
+    }
+  ],
+  "anbieter": "ElevenLabs, Weboberfläche, kostenloser Zugang"
+}

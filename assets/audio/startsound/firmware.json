@@ -1,0 +1,38 @@
+{
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "optionen": [
+    "-map_metadata",
+    "-1",
+    "-vn",
+    "-codec:a",
+    "libmp3lame",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100",
+    "-ac",
+    "1",
+    "-write_xing",
+    "1",
+    "-id3v2_version",
+    "0",
+    "-write_id3v1",
+    "0"
+  ],
+  "dateien": [
+    {
+      "quelle": "startsound-de.wav",
+      "sha256_quelle": "1d4ce6b9b73b43d8c6ff819e9cf2835069a31d7f6b709cc134f5988a060fe42b",
+      "datei": "startsound-de.mp3",
+      "sha256": "5f059850d5e2019802180d12abc25303936a4400979c7496d6270c5a7a7bf831",
+      "bytes": 98219
+    },
+    {
+      "quelle": "startsound-en.wav",
+      "sha256_quelle": "9192b3b29232b8a76545ff84a00de4f52c88e22a719babd772aef54480487b77",
+      "datei": "startsound-en.mp3",
+      "sha256": "5c62c09739dbb9626783dd262734dbed89171bd918f81d7282d7ddd8088c3cde",
+      "bytes": 94039
+    }
+  ]
+}

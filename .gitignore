@@ -1,0 +1,11 @@
+.pio/
+.pio-core/
+.vscode/
+.idea/
+.DS_Store
+__pycache__/
+*.pyc
+platformio_lokal.ini
+*.bin
+*.elf
+*.map
