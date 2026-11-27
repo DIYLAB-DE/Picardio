@@ -4,6 +4,12 @@
 
 Picardio verwendet eine eigene Geräte- und Weboberfläche sowie selektiv übernommene Hilfsfunktionen. Die nachfolgende Übersicht nennt die Quellstände der übernommenen Bestandteile. Vorhandene Urhebervermerke und Lizenztexte bleiben erhalten.
 
+## Projektlizenz
+
+Der Picardio-Quellcode steht unter der GNU General Public License Version 3 (GPL-3.0). Der vollständige, unveränderte Lizenztext steht in [LICENSE](../LICENSE) im Hauptverzeichnis.
+
+Fremde Bestandteile, Schriften und Audioressourcen behalten ihre jeweiligen Lizenzbedingungen und Urhebervermerke. Die Projektlizenz ersetzt diese Angaben nicht. Die folgenden Abschnitte dokumentieren ihre Herkunft und Lizenztexte.
+
 ## Audio und Grafik
 
 | Bestandteil | Quelle und Stand | Hinweise |

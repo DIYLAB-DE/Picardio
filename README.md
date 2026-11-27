@@ -60,6 +60,6 @@ Die RTC besitzt einen Anschluss für eine passende wiederaufladbare Stützbatter
 
 ## Lizenz
 
-Die verwendeten Komponenten und ihre Lizenztexte sind unter [Lizenzen und Herkunft](docs/LIZENZEN.md) aufgeführt. Schriften und Audioressourcen behalten ihre jeweiligen Herkunfts- und Lizenzangaben.
+Der Picardio-Quellcode steht unter der [GNU General Public License Version 3 (GPL-3.0)](LICENSE). Fremde Bestandteile, Schriften und Audioressourcen behalten ihre jeweiligen Lizenzbedingungen und Urhebervermerke, siehe [Lizenzen und Herkunft](docs/LIZENZEN.md).
 
 [Nach oben](#picardio) | [Dokumentation](#dokumentation) | [Erstinstallation](docs/Picardio-Ersteinrichtung.md)
