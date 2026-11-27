@@ -1,4 +1,3 @@
-// Teilimport der Bildprüfung aus RetroRadioCrowPanel10, GPL-3.0. Herkunft in docs/LIZENZEN.md.
 #include "CoverImage.h"
 #include "SdDirectory.h"
 #include <cstring>

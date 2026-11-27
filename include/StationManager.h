@@ -1,7 +1,6 @@
 #ifndef PICARDIO_STATION_MANAGER_H
 #define PICARDIO_STATION_MANAGER_H
 
-// Teilimport aus RetroRadioCrowPanel10, GPL-3.0. Herkunft und Anpassungen in docs/LIZENZEN.md.
 #include <cstddef>
 #include <cstdint>
 #include <mutex>
@@ -26,7 +25,7 @@ struct Station
     bool preset = false;
 };
 
-/** @brief Persistenter Datensatz, binär kompatibel zum CrowPanel-Format 2. */
+/** @brief Persistenter Datensatz für Senderformat 2. */
 struct StationRecord
 {
     char shortName[STATION_SHORTNAME_SIZE];

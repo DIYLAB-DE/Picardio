@@ -1,4 +1,3 @@
-// Ordnerpriorität und Bildskalierung nach RetroRadioCrowPanel10, GPL-3.0. Herkunft in docs/LIZENZEN.md.
 #include "SdCoverService.h"
 #include "SdService.h"
 #include "LcarsTheme.h"

@@ -1,4 +1,3 @@
-// Teilimport aus RetroRadioCrowPanel10, GPL-3.0. Herkunft und Anpassungen in docs/LIZENZEN.md.
 #include "StationManager.h"
 #include "StationEdit.h"
 #include "StationsDefault.h"

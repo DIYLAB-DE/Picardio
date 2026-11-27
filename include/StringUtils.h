@@ -1,7 +1,6 @@
 #ifndef PICARDIO_STRING_UTILS_H
 #define PICARDIO_STRING_UTILS_H
 
-// Teilimport aus RetroRadioCrowPanel10, GPL-3.0. Quellcommit und Dateien in docs/LIZENZEN.md.
 #include <stddef.h>
 #include <string.h>
 

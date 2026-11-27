@@ -347,7 +347,6 @@
     finally { active.reloading = false; if (editor === active) renderEditor(); }
   });
   ['short', 'name', 'url'].forEach(field => $('edit-' + field).addEventListener('input', () => { if (editor?.message === 'WebStationInvalid') editor.message = ''; renderEditor(); }));
-  // Teilimport des JSON-Syntaxprüfers aus RetroRadioCrowPanel10, GPL-3.0. Herkunft: docs/LIZENZEN.md.
     function jsonSyntaxError(text) {
       let i = 0;
       const fail = (kind, at = i, name = '') => { throw { pos: at, kind: kind || (i >= text.length ? 'end' : 'syntax'), name }; };

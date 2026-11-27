@@ -2,7 +2,7 @@
 
 [Picardio](../README.md) > [Dokumentation](../README.md#dokumentation) > Lizenzen und Herkunft
 
-Picardio verwendet eine eigene Geräte- und Weboberfläche sowie selektiv übernommene Hilfsfunktionen. Die nachfolgende Übersicht nennt die Quellstände der übernommenen Bestandteile. Vorhandene Urhebervermerke und Lizenztexte bleiben erhalten.
+Diese Übersicht nennt die Projektlizenz sowie die Lizenzen und Herkunft der verwendeten Bibliotheken und Ressourcen.
 
 ## Projektlizenz
 
@@ -21,18 +21,6 @@ Fremde Bestandteile, Schriften und Audioressourcen behalten ihre jeweiligen Lize
 audio-lite basiert auf ESP32-audioI2S 3.4.7 von Wolle / schreibfaul1 am Commit `59bf36b214580ad2d1157748cd0268c9376d6640`. Picardios optionaler Ausgangsmixer und die M4A-Grenzprüfung sind Bestandteil der zentralen Bibliothek. Eine zusätzliche Kopie unter `lib/audio-lite` ist nicht enthalten.
 
 Die Bibliothek nennt GPL-3.0 als Projektlizenz. Die ergänzenden Bedingungen und Vermerke der Decoder bleiben maßgeblich, siehe [audio-lite: Lizenzübersicht](https://github.com/DIYLAB-DE/audio-lite/blob/v0.2.0/docs/LICENSES.md), [Herkunft](https://github.com/DIYLAB-DE/audio-lite/blob/v0.2.0/docs/PROVENANCE.md) und [Änderungen gegenüber Upstream](https://github.com/DIYLAB-DE/audio-lite/blob/v0.2.0/docs/UPSTREAM.md). Die Lizenzübersicht enthält auch die dokumentierte Helix-Herkunft und deren verbleibende Einordnung.
-
-## Übernommene Bestandteile
-
-Die folgenden Teilimporte stammen aus RetroRadioCrowPanel10, GPL-3.0, Quellcommit `91d18acba67c789ca7c78413fc89275a2dfbfa59`. Der unveränderte GPLv3-Text liegt unter [lizenzen/GPL-3.txt](lizenzen/GPL-3.txt). Das öffentliche Produktprojekt ist [RetroRadioCrowPanel](https://github.com/DIYLAB-DE/RetroRadioCrowPanel).
-
-- `include/StringUtils.h`: Pointervariante von `safeCopy` und beide Varianten von `safeCopyUtf8`, mit angepasstem Header-Guard, Includes und Kommentaren.
-- `include/StationsDefault.h`: übernommene Ausgangsliste mit 70 Plätzen. Die Erreichbarkeit sämtlicher externen Streamadressen wird damit nicht zugesichert.
-- `include/StationManager.h` und `src/StationManager.cpp`: Datensatzformat 2, CRC-Prüfungen und Speicherung in zwei Flashständen. Picardio ergänzt eigene Synchronisierung, PSRAM-Puffer und die reduzierte Senderbedienung.
-- `include/SdCardWatch.h`, `src/SdCardWatch.cpp` und `include/SystemEntries.h`: Kartenüberwachung und Filter für Systemeinträge. Vorhandene Herkunftsvermerke bleiben in den Dateien erhalten.
-- `src/SdDirectory.cpp`: Text- und Pfadprüfung aus `src/FileExplorer.cpp`, in Picardios Datentypen und Grenzen eingebunden.
-- `src/CoverImage.cpp` und `src/SdCoverService.cpp`: Bildsignaturen, Abmessungsgrenzen, Vorrang von `folder.jpg` und Coveraufbereitung aus dem Coverdienst. Picardio verwendet eigene feste Arbeitsflächen, Worker und Geräte-/Webgrößen.
-- `web/app.js`: `jsonSyntaxError` aus `webui/index.html`, mit Picardios ergänzter Prüfung maskierter Objektschlüssel.
 
 ## Hardware, Schriften und Audioressourcen
 

@@ -8,7 +8,6 @@
 /** @brief Filter für führende Punkte, bekannte Systemnamen und optional übergebene FAT-Attribute. Der SD-Ordnerleser verwendet die Namensprüfung. */
 namespace SystemEntries
 {
-    // Herkunft: Systemnamen aus DIYLAB-DE/RetroRadio, Commit ea4229a34fb39faaff23619092cf09cafb8c51cf, `src/FileExplorer.cpp`, `FileExplorer::isSystemDirectory()`.
     constexpr const char *Names[] = {"System Volume Information", "RECYCLER", "$Recycle.Bin", "Thumbs.db", "desktop.ini"}; ///< Verglichen ohne Groß- und Kleinschreibung, „$Recycle.Bin“ erfasst so auch „$RECYCLE.BIN“
 
     /** @brief Prüft einen Namen ohne Pfad auf führenden Punkt (auch „.“ und „..“) oder einen Systemnamen aus Names. @param name Name, muss nicht nullterminiert sein. @param length Länge in Byte. @return true für einen auszublendenden Namen. */

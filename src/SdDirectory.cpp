@@ -1,4 +1,3 @@
-// Teilimport der Pfadprüfung aus RetroRadioCrowPanel10, GPL-3.0. Herkunft in docs/LIZENZEN.md.
 #include "SdDirectory.h"
 #include "StringUtils.h"
 #include "SystemEntries.h"
