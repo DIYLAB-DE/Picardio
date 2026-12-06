@@ -1,5 +1,9 @@
 # Picardio
 
+> **V1/V2-Teststand:** Dieser Quellstand bereitet CST3530-Unterstützung und einen USB-Webflasher vor. Der kurze V1-Bediencheck und das Webflasher-Update auf V1 sind bestätigt. V2 und die Erstinstallation auf einem Werksgerät sind noch nicht am Gerät geprüft. Ablauf und Rückmeldung stehen im [Nutzertest](webflasher/testplan.html). Die folgende Produktdokumentation beschreibt weiterhin den regulären V1-Stand v26.11.24.
+
+**Testversion installieren:** [Webflasher öffnen](https://diylab-de.github.io/Picardio/) · [Nutzertest und Rückmeldung](https://diylab-de.github.io/Picardio/testplan.html) · [Testrelease v26.12.06-v2-test.1](https://github.com/DIYLAB-DE/Picardio/releases/tag/v26.12.06-v2-test.1)
+
 [Dokumentation](#dokumentation) | [Erstinstallation](docs/Picardio-Ersteinrichtung.md) | [Bedienung](docs/Bedienung.md) | [Radio und Musik](docs/Radio-und-Musik.md) | [Gerät und Anschlüsse](docs/Geräte-und-Anschlüsse.md)
 
 **Make it play.** Picardio ist ein kompaktes Internetradio mit SD-Musikplayer für das **Waveshare ESP32-S3-Touch-LCD-2.8 V1**, Hersteller-SKU **27690**. Die LCARS-Oberfläche nutzt das 240 × 320 Pixel große Touchdisplay im Hochformat. Gerät und Weboberfläche sprechen Deutsch und Englisch.

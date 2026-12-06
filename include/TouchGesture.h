@@ -1,7 +1,7 @@
 #ifndef PICARDIO_TOUCH_GESTURE_H
 #define PICARDIO_TOUCH_GESTURE_H
 
-#include "TouchCst328.h"
+#include "TouchController.h"
 
 /** @brief Trennt Tippen und vertikales Wischen erst nach dem Loslassen. Kurze Leselücken sind erlaubt. */
 class TouchGesture

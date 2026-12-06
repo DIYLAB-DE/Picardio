@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Die Seite lädt nur eigene Dateien: Skripte, Firmwareliste und Firmware liegen im selben Ordner, nichts kommt von fremden Servern. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <meta name="referrer" content="no-referrer">
+  <title>Picardio installieren</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📻</text></svg>">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="rahmen">
+      <div>
+        <h1>Picardio</h1>
+        <p data-i18n="kopf.untertitel"></p>
+      </div>
+      <button id="sprache" type="button" data-i18n="sprache.knopf" data-i18n-title="sprache.titel"></button>
+    </div>
+  </header>
+
+  <main class="rahmen">
+    <noscript>
+      <p class="karte">Diese Seite braucht JavaScript. This page needs JavaScript.</p>
+    </noscript>
+
+    <section class="karte testhinweis"><p data-i18n="test.hinweis"></p><a href="testplan.html" data-i18n="test.plan"></a></section>
+
+    <section class="karte">
+      <h2 data-i18n="schritte.titel"></h2>
+      <div class="wege">
+        <div class="weg">
+          <h3 data-i18n="weg.update.titel"></h3>
+          <p data-i18n="weg.update.wann"></p>
+          <ul>
+            <li data-i18n="weg.update.buchse"></li>
+            <li data-i18n="weg.update.schalter"></li>
+            <li data-i18n="weg.update.name"></li>
+          </ul>
+        </div>
+        <div class="weg">
+          <h3 data-i18n="weg.erst.titel"></h3>
+          <p data-i18n="weg.erst.wann"></p>
+          <ul>
+            <li data-i18n="weg.erst.buchse"></li>
+            <li data-i18n="weg.erst.schalter"></li>
+            <li data-i18n="weg.erst.name"></li>
+          </ul>
+        </div>
+      </div>
+      <ol>
+        <li data-i18n="schritte.1"></li>
+        <li data-i18n="schritte.2"></li>
+        <li data-i18n="schritte.3"></li>
+      </ol>
+      <p class="hinweis" data-i18n="schritte.erhalten"></p>
+      <p class="hinweis" data-i18n="schritte.erst"></p>
+    </section>
+
+    <section class="karte" aria-live="polite">
+      <div id="ansichtStart">
+        <p id="firmware"></p>
+        <label><input id="boardBestaetigt" type="checkbox"><span data-i18n="test.board"></span></label>
+        <p id="browserFehlt" class="fehler" hidden></p>
+        <div class="knoepfe">
+          <button id="verbinden" type="button" class="haupt" data-i18n="knopf.verbinden" disabled></button>
+        </div>
+      </div>
+
+      <div id="ansichtBeschaeftigt" hidden>
+        <p id="status"></p>
+        <progress id="balken" max="1"></progress>
+        <p id="warnung" data-i18n="status.warnung" hidden></p>
+      </div>
+
+      <div id="ansichtZiel" hidden>
+        <h2 data-i18n="ziel.titel"></h2>
+        <dl>
+          <dt data-i18n="ziel.chip"></dt>
+          <dd id="zielChip"></dd>
+          <dt data-i18n="ziel.mac"></dt>
+          <dd id="zielMac"></dd>
+          <dt data-i18n="ziel.buchse"></dt>
+          <dd id="zielBuchse"></dd>
+          <dt data-i18n="ziel.firmware"></dt>
+          <dd id="zielFirmware"></dd>
+          <dt data-i18n="ziel.zustand"></dt>
+          <dd id="zielZustand"></dd>
+        </dl>
+        <p id="zielHinweis" class="hinweis"></p>
+        <div class="knoepfe">
+          <button id="installieren" type="button" class="haupt" data-i18n="knopf.installieren"></button>
+          <button id="abbrechen" type="button" class="neben" data-i18n="knopf.abbrechen"></button>
+        </div>
+      </div>
+
+      <div id="ansichtSicherung" hidden>
+        <h2 data-i18n="sicherung.titel"></h2>
+        <p id="sicherungText"></p>
+        <p id="sicherungSumme"></p>
+        <p class="hinweis" data-i18n="sicherung.danach"></p>
+        <div class="knoepfe">
+          <a id="speichern" class="knopf" data-i18n="knopf.speichern"></a>
+          <button id="installierenErst" type="button" class="haupt" data-i18n="knopf.installieren" disabled></button>
+          <button id="abbrechenErst" type="button" class="neben" data-i18n="knopf.abbrechen"></button>
+        </div>
+      </div>
+
+      <div id="ansichtFertig" hidden>
+        <h2 data-i18n="fertig.titel"></h2>
+        <p id="fertigText"></p>
+        <p data-i18n="fertig.betrieb"></p>
+        <div class="knoepfe">
+          <button id="weiteres" type="button" class="neben" data-i18n="knopf.weiteres"></button>
+        </div>
+      </div>
+
+      <div id="ansichtFehler" hidden>
+        <h2 class="fehler" data-i18n="fehler.titel"></h2>
+        <p id="fehlerText"></p>
+        <div class="knoepfe">
+          <button id="nochmal" type="button" data-i18n="knopf.nochmal"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="karte">
+      <h2 data-i18n="hilfe.titel"></h2>
+      <ul>
+        <li data-i18n="hilfe.anschluss"></li>
+        <li data-i18n="hilfe.boot"></li>
+        <li data-i18n="hilfe.dunkel"></li>
+        <li data-i18n="hilfe.sicherung"></li>
+      </ul>
+      <p>
+        <span data-i18n="hilfe.mehr"></span>
+        <a href="https://github.com/DIYLAB-DE/Picardio/blob/master/docs/Fehlerhilfe.md" data-i18n="hilfe.fehlerhilfe"></a>.
+      </p>
+      <p><a id="diagnoseLink" href="diagnose.html" data-i18n="test.diagnose"></a></p>
+      <details>
+        <summary data-i18n="protokoll.titel"></summary>
+        <pre id="protokoll"></pre>
+      </details>
+    </section>
+  </main>
+
+  <footer class="rahmen">
+    <nav>
+      <a href="https://github.com/DIYLAB-DE/Picardio" data-i18n="fuss.projekt"></a>
+      <a id="linkQuelle" href="https://github.com/DIYLAB-DE/Picardio" data-i18n="fuss.quelle"></a>
+      <a href="lizenzen.html" data-i18n="fuss.lizenzen"></a>
+    </nav>
+    <p data-i18n="fuss.text"></p>
+  </footer>
+
+  <script type="module" src="start.js"></script>
+</body>
+
+</html>

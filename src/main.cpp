@@ -18,7 +18,7 @@ namespace
     constexpr uint32_t TOUCH_INTERVAL_MS = 15;
     constexpr uint32_t LOG_INTERVAL_MS = 5000;
     PicardioDisplay display;
-    TouchCst328 touch;
+    TouchController touch;
     WifiService wifi;
     TimeService clockTime;
     PeripheralService peripherals;
@@ -41,6 +41,7 @@ namespace
     uint32_t lastTouchRead = 0;
     uint32_t lastLog = 0;
     TouchPoint lastPoint;
+    bool lastPressed = false;
     WifiSnapshot lastWifi;
     RadioSnapshot::State lastRadio = RadioSnapshot::State::Starting;
     uint32_t lastServices = 0;
@@ -73,6 +74,7 @@ void setup()
     Serial.begin(SERIAL_BAUD);
     delay(350);
     Serial.printf("\n%s - %s\n", Picardio::NAME, Picardio::TAGLINE);
+    Serial.printf("Firmware: %s, V1/V2-Teststand\n", Picardio::BUILD_LABEL);
     Serial.printf("Speicher: Flash=%u, PSRAM=%u, PSRAM frei=%u Bytes\n", ESP.getFlashChipSize(), ESP.getPsramSize(), ESP.getFreePsram());
     displayReady = display.init();
     if (displayReady)
@@ -84,9 +86,12 @@ void setup()
     }
     touchReady = touch.begin();
     Serial.printf("Display: init=%u, %d x %d, Drehung=%u Grad\n", displayReady, display.width(), display.height(), Picardio::DISPLAY_ROTATION * 90);
-    Serial.printf("Touch: bereit=%u, Treiber=CST328, Typ=0x%04X, Sensor=%u x %u\n", touchReady, touch.chipType(), touch.width(), touch.height());
-    if (touchReady)
+    Serial.printf("Touch: bereit=%u, Treiber=%s, Typ=0x%04X, Koordinaten=%u x %u\n", touchReady, touch.name(), touch.chipType(), touch.width(), touch.height());
+    Serial.printf("Touchprobe: V1@0x1A=%s, V2@0x58=%s, Status=%s\n", TouchController::statusName(touch.probeStatus(TouchController::Kind::Cst328)), TouchController::statusName(touch.probeStatus(TouchController::Kind::Cst3530)), TouchController::statusName(touch.status()));
+    if (touch.kind() == TouchController::Kind::Cst328)
         Serial.println("Boardzuordnung: Waveshare V1 anhand CST328 am Touchbus 1/3.");
+    else if (touch.kind() == TouchController::Kind::Cst3530)
+        Serial.println("Boardzuordnung: V2 anhand Adresse und CST3530-Protokoll. Auflösung vorgegeben, Hardwareabnahme offen.");
     else
         Serial.println("Keine bestätigte Boardrevision. Touch-Anbindung prüfen.");
     if (displayReady)
@@ -126,7 +131,13 @@ void loop()
         lastTouchRead = now;
         TouchPoint point;
         const bool touchRead = touch.read(point);
+        const TouchPoint raw = point;
         point = DisplayOrientation::mapTouch(point, appliedRotation);
+        if (point.pressed != lastPressed)
+        {
+            Serial.printf("TOUCH pressed=%u valid=%u raw=%u,%u screen=%u,%u rotation=%u\n", point.pressed, touchRead, raw.x, raw.y, point.x, point.y, appliedRotation * 90);
+            lastPressed = point.pressed;
+        }
         if (point.pressed)
             lastPoint = point;
         if (displayReady)
@@ -187,6 +198,7 @@ void loop()
     {
         lastLog = now;
         Serial.printf("Test: Laufzeit=%lu s, Sender=%d, Filter=%s, Sprache=%s, X=%u, Y=%u, Touchfehler=%lu, Heap=%u\n", static_cast<unsigned long>(now / 1000), controller.selected() + 1, controller.favoritesOnly() ? "FAV" : "ALL", screen.language() == Language::German ? "DE" : "EN", lastPoint.x, lastPoint.y, static_cast<unsigned long>(touch.errors()), ESP.getFreeHeap());
+        Serial.printf("TOUCH build=%s driver=%s pressed=%u errors=%lu status=%s V1=%s V2=%s\n", Picardio::BUILD_LABEL, touch.name(), lastPressed, static_cast<unsigned long>(touch.errors()), TouchController::statusName(touch.status()), TouchController::statusName(touch.probeStatus(TouchController::Kind::Cst328)), TouchController::statusName(touch.probeStatus(TouchController::Kind::Cst3530)));
         const auto network = wifi.snapshot();
         Serial.printf("NET state=%u ip=%s saved=%u result=%u revision=%lu\n", static_cast<unsigned>(network.state), network.ip, network.saved, static_cast<unsigned>(network.result), static_cast<unsigned long>(network.revision));
         logSd(sd.snapshot());

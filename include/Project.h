@@ -6,6 +6,7 @@
 namespace Picardio
 {
     constexpr char NAME[] = "Picardio";              ///< Projekt- und Gerätename
+    constexpr char BUILD_LABEL[] = "v26.12.06-v2-test.1"; ///< Kennung des noch nicht am V2-Gerät bestätigten Teststands
     constexpr char TAGLINE[] = "Make it play.";      ///< Leitspruch in beiden UI-Sprachen
     constexpr uint16_t DISPLAY_WIDTH = 240;          ///< Logische Breite im Hochformat
     constexpr uint16_t DISPLAY_HEIGHT = 320;         ///< Logische Höhe im Hochformat
