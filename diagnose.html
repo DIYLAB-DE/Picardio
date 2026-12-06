@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:">
+  <meta name="referrer" content="no-referrer">
+  <title>Picardio Touchdiagnose</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="rahmen"><div><h1>Picardio</h1><p data-i18n="diagnose.titel"></p></div><button id="sprache" data-i18n="sprache.knopf"></button></div></header>
+  <main class="rahmen">
+    <section class="karte">
+      <h2 data-i18n="diagnose.titel"></h2>
+      <p data-i18n="diagnose.anleitung"></p>
+      <p data-i18n="diagnose.datenschutz"></p>
+      <div class="knoepfe">
+        <button id="lesen" class="haupt" data-i18n="diagnose.lesen"></button>
+        <button id="trennen" data-i18n="diagnose.trennen" disabled></button>
+        <button id="speichern" data-i18n="diagnose.speichern" disabled></button>
+      </div>
+      <p id="status" role="status"></p>
+      <pre id="protokoll"></pre>
+    </section>
+    <p><a id="zurueck" href="index.html" data-i18n="diagnose.zurueck"></a></p>
+  </main>
+  <script type="module" src="diagnose.js"></script>
+</body>
+</html>

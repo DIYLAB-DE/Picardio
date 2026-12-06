@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "projekt": "Picardio",
+  "teststand": true,
+  "chip": "ESP32-S3",
+  "version": "v26.12.06-v2-test.1",
+  "datum": "06.12.2026",
+  "quelle": "Picardio-Quellpaket.zip",
+  "fassungen": [
+    {
+      "umgebung": "picardio_esp32s3",
+      "flash_groesse": 16777216,
+      "dateien": [
+        {
+          "name": "bootloader.bin",
+          "adresse": 0,
+          "pfad": "bootloader.bin",
+          "groesse": 19984,
+          "sha256": "5403ba8cdf81cbb47f2debe13c0f5ff5903540075ccaf3fac65f0ee68213cb7d",
+          "md5": "5cdf7a50ad8433dd53719d1f45d69441"
+        },
+        {
+          "name": "partitions.bin",
+          "adresse": 32768,
+          "pfad": "partitions.bin",
+          "groesse": 3072,
+          "sha256": "34c23768eeef17d5c752876d062b976b46acba6ae967992f0808d8d84769d8c2",
+          "md5": "84bbc36ef70a8fb858d3fb687d58e01a"
+        },
+        {
+          "name": "boot_app0.bin",
+          "adresse": 57344,
+          "pfad": "boot_app0.bin",
+          "groesse": 8192,
+          "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "md5": "e6327541e2dc394ca2c3b3280ac0f39f"
+        },
+        {
+          "name": "firmware.bin",
+          "adresse": 65536,
+          "pfad": "firmware.bin",
+          "groesse": 2909504,
+          "sha256": "bdb99bc15e7b38ffcdc4903fe4e19f6cd93f9690310e64d4b7c2c22494a38337",
+          "md5": "188121dac5d4b98e376d4fa4cf664922"
+        },
+        {
+          "name": "spiffs.bin",
+          "adresse": 13238272,
+          "pfad": "spiffs.bin",
+          "groesse": 3473408,
+          "sha256": "f4c928485436680bdc096715bb8e5cb8262a1e069bc1e28045b5abe55b0d249d",
+          "md5": "e01675e4719de135b1772d41ae97bfdd"
+        }
+      ],
+      "loeschen": [
+        {
+          "name": "nvs",
+          "adresse": 36864,
+          "groesse": 20480,
+          "md5": "442acb167f97214178da962aa76cddb6"
+        },
+        {
+          "name": "stations",
+          "adresse": 13172736,
+          "groesse": 65536,
+          "md5": "ecb99e6ffea7be1e5419350f725da86b"
+        },
+        {
+          "name": "coredump",
+          "adresse": 16711680,
+          "groesse": 65536,
+          "md5": "ecb99e6ffea7be1e5419350f725da86b"
+        }
+      ],
+      "fruehere_app": []
+    }
+  ]
+}
