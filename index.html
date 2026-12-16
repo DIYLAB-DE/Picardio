@@ -30,8 +30,6 @@
       <p class="karte">Diese Seite braucht JavaScript. This page needs JavaScript.</p>
     </noscript>
 
-    <section class="karte testhinweis"><p data-i18n="test.hinweis"></p><a href="testplan.html" data-i18n="test.plan"></a></section>
-
     <section class="karte">
       <h2 data-i18n="schritte.titel"></h2>
       <div class="wege">
@@ -75,7 +73,7 @@
 
       <div id="ansichtBeschaeftigt" hidden>
         <p id="status"></p>
-        <progress id="balken" max="1"></progress>
+        <progress id="balken" max="1" aria-labelledby="status"></progress>
         <p id="warnung" data-i18n="status.warnung" hidden></p>
       </div>
 
@@ -134,6 +132,7 @@
       <h2 data-i18n="hilfe.titel"></h2>
       <ul>
         <li data-i18n="hilfe.anschluss"></li>
+        <li><span data-i18n="hilfe.flatpak"></span> <code class="befehl">flatpak run --filesystem=/run/udev:ro com.google.Chrome</code></li>
         <li data-i18n="hilfe.boot"></li>
         <li data-i18n="hilfe.dunkel"></li>
         <li data-i18n="hilfe.sicherung"></li>

@@ -1,7 +1,7 @@
 /** Zugriff auf das Radio über Web Serial und esptool-js. Nur diese Datei kennt die Bibliothek, die Seite arbeitet mit dem Objekt aus verbindeGeraet(). */
 
 import { ESPLoader, Transport } from "./esptool-js/bundle.js";
-import { CHIP_NAME, FlasherFehler, RADIO_KENNUNGEN, istRadioAnschluss, md5Hex, pruefeBrowser } from "./kern.js";
+import { CHIP_NAME, FlasherFehler, RADIO_KENNUNGEN, istMobil, istRadioAnschluss, md5Hex, pruefeBrowser } from "./kern.js";
 
 const ROM_BAUD = 115200; // Geschwindigkeit des ROM-Bootloaders. An der Buchse USB bleibt es dabei: Dort wirkt die Geschwindigkeit nicht, und esptool-js schließt den Anschluss dann nicht für einen Wechsel.
 const FLASH_KENNUNG_MIN = 0x12; // Größenbyte der Flashkennung für 256 KB, die Größe ist 2 hoch Kennung
@@ -19,7 +19,7 @@ function hex(bytes) {
 }
 
 /**
- * Liest die Merkmale des Browsers und gibt den Textschlüssel des Hinweises zurück, null für einen zugelassenen Testbrowser. Web Serial gibt es nur über https oder localhost. Die Markennamen nennen nur Browser auf Chromium-Grundlage, Firefox nennt seine Version in der Kennung.
+ * Liest die Merkmale des Browsers und gibt den Textschlüssel des Hinweises zurück, null für einen zugelassenen Browser. Web Serial gibt es nur über https oder localhost. Die Markennamen nennen nur Browser auf Chromium-Grundlage, Firefox nennt seine Version in der Kennung.
  */
 export function browserHinweis() {
   const daten = navigator.userAgentData;
@@ -28,7 +28,7 @@ export function browserHinweis() {
     firefox: firefox ? Number(firefox[1]) : null,
     serial: "serial" in navigator,
     marken: daten?.brands?.map((marke) => marke.brand) ?? null,
-    mobil: daten?.mobile ?? /Android|iPhone|iPad|iPod/i.test(navigator.userAgent),
+    mobil: istMobil(daten, navigator.userAgent),
   });
 }
 

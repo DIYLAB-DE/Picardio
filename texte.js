@@ -3,7 +3,7 @@
 export const TEXTE = {
   de: {
     "seite.titel": "Picardio installieren",
-    "kopf.untertitel": "Make it play. Testfirmware für das Waveshare ESP32-S3-Touch-LCD-2.8 mit 16 MB Flash, V1 und V2.",
+    "kopf.untertitel": "Make it play. Firmware für das Waveshare ESP32-S3-Touch-LCD-2.8 mit 16 MB Flash, V1 und V2.",
     "sprache.knopf": "English",
     "sprache.titel": "Switch to English",
 
@@ -23,12 +23,12 @@ export const TEXTE = {
     "weg.erst.name": "Der Anschluss heißt meist „USB JTAG/serial debug unit“",
     "schritte.1": "Das Board mit einem USB-C-Datenkabel wie oben beschrieben anschließen.",
     "schritte.2": "„Verbinden“ wählen und im Fenster des Browsers den Anschluss auswählen.",
-    "schritte.3": "Gerät und Installationsweg prüfen. „Installieren“ überträgt die Firmware und vergleicht die geschriebenen Daten. Danach den kurzen Nutzertest durchführen.",
+    "schritte.3": "Gerät und Installationsweg prüfen. „Installieren“ überträgt die Firmware und vergleicht die geschriebenen Daten.",
     "schritte.erst": "Bei der Erstinstallation liest die Seite vorher den ganzen Speicher des Boards als Sicherung der Werksfirmware und bietet sie zum Speichern an. Das dauert einige Minuten zusätzlich.",
     "schritte.erhalten": "Bei einem Update mit erkanntem Picardio-Layout bleiben WLAN-Einstellungen, Lautstärke und Sender erhalten. Anwendung und Startbegrüßungen werden ersetzt.",
 
     "browser.fehlt": "Kein Web Serial verfügbar. Bitte diese Seite über HTTPS oder localhost in Chrome, Edge, Opera oder Firefox ab Version {firefox} am Rechner öffnen.",
-    "browser.ungeprueft": "Für diesen Teststand bitte Chrome, Edge, Opera oder Firefox ab Version {firefox} am Rechner verwenden. Smartphones und Tablets sind nicht vorgesehen.",
+    "browser.ungeprueft": "Bitte Chrome, Edge, Opera oder Firefox ab Version {firefox} am Rechner verwenden. Smartphones und Tablets sind nicht vorgesehen.",
 
     "knopf.verbinden": "Verbinden",
     "knopf.installieren": "Installieren",
@@ -67,18 +67,18 @@ export const TEXTE = {
     "sicherung.danach": "Nach dem Speichern löscht „Installieren“ Einstellungen, Sender und alte Fehlerabbilder. Danach werden Bootloader, Partitionstabelle, Startauswahl, Anwendung und Startbegrüßungen geschrieben. „Abbrechen“ startet das Board unverändert neu.",
 
     "fertig.titel": "Fertig",
-    "fertig.update": "Picardio {version} wurde übertragen und die geschriebenen Daten wurden verglichen. Das Gerät startet neu. WLAN-Einstellungen, Lautstärke und Sender bleiben erhalten. Die Funktionsprüfung am Gerät folgt jetzt.",
-    "fertig.erst": "Picardio {version} wurde übertragen und die geschriebenen Daten wurden verglichen. Das Gerät startet neu. WLAN am Gerät einrichten und anschließend den Nutzertest durchführen.",
+    "fertig.update": "Picardio {version} wurde übertragen und die geschriebenen Daten wurden verglichen. Das Gerät startet neu. WLAN-Einstellungen, Lautstärke und Sender bleiben erhalten.",
+    "fertig.erst": "Picardio {version} wurde übertragen und die geschriebenen Daten wurden verglichen. Das Gerät startet neu. Danach am Gerät das WLAN einrichten.",
     "fertig.betrieb": "Bleibt der Bildschirm dunkel, am Board einmal RESET drücken oder die Stromversorgung kurz trennen.",
 
     "fehler.titel": "Das hat nicht geklappt",
-    "fehler.keinAnschluss": "Kein Anschluss gewählt. Datenkabel und USB-Verbindung prüfen. Bei Bedarf BOOT halten, RESET kurz drücken und BOOT loslassen. Unter Linux können Zugriffsrechte oder eine Browser-Sandbox den Anschluss sperren.",
+    "fehler.keinAnschluss": "Kein Anschluss gewählt. Datenkabel und USB-Verbindung prüfen. Bei Bedarf BOOT halten, RESET kurz drücken und BOOT loslassen. Unter Linux können Zugriffsrechte oder eine Browser-Sandbox den Anschluss sperren. Für Chrome aus Flatpak steht die Abhilfe unten unter „Wenn etwas nicht klappt“.",
     "fehler.falscherAnschluss": "Der Anschluss passt nicht zum integrierten USB-Serial-JTAG. Er wurde nicht geöffnet. Bitte den Anschluss des Waveshare ESP32-S3-Touch-LCD-2.8 auswählen.",
     "fehler.verbindung": "Das Gerät antwortet nicht. Andere Programme mit Zugriff auf den Anschluss schließen. Dann BOOT halten, RESET kurz drücken, BOOT loslassen und erneut verbinden.",
     "fehler.falscherChip": "Gefunden wurde ein {chip}, kein ESP32-S3. Nichts geschrieben, das Gerät startet unverändert neu.",
     "fehler.revisionUnbekannt": "Die Chiprevision ließ sich nicht lesen. Nichts geschrieben, das Gerät startet unverändert neu.",
     "fehler.flashUnbekannt": "Die Größe des Flash-Speichers ließ sich nicht lesen. Nichts geschrieben, das Gerät startet unverändert neu.",
-    "fehler.keineFassung": "Für {mb} MB Flash ist diese Testfirmware nicht vorgesehen. Picardio benötigt hier 16 MB. Nichts geschrieben, das Gerät startet unverändert neu.",
+    "fehler.keineFassung": "Für {mb} MB Flash ist diese Firmware nicht vorgesehen. Picardio benötigt hier 16 MB. Nichts geschrieben, das Gerät startet unverändert neu.",
     "fehler.manifest": "Die Firmwareliste dieser Seite ließ sich nicht laden oder passt nicht zusammen. Bitte die Seite neu laden.",
     "fehler.download": "Die Datei {name} ließ sich nicht vollständig laden. Nichts geschrieben, das Radio startet unverändert neu.",
     "fehler.pruefsumme": "Die geladene Datei {name} ist beschädigt. Nichts geschrieben, das Radio startet unverändert neu.",
@@ -90,6 +90,7 @@ export const TEXTE = {
 
     "hilfe.titel": "Wenn etwas nicht klappt",
     "hilfe.anschluss": "Kein Anschluss sichtbar: USB-C-Datenkabel prüfen und andere serielle Programme schließen. Unter Linux die Geräteberechtigungen und gegebenenfalls die Browser-Sandbox prüfen.",
+    "hilfe.flatpak": "Chrome aus Flatpak unter Linux zeigt keinen Anschluss: Diesem Chrome fehlt ein Leserecht. Chrome über sein Menü ganz beenden und im Terminal so starten:",
     "hilfe.boot": "Das Gerät antwortet nicht: am Board BOOT gedrückt halten, RESET kurz drücken, BOOT loslassen, dann erneut verbinden.",
     "hilfe.dunkel": "Der Bildschirm bleibt nach einem Abbruch dunkel: am Board RESET drücken oder die Stromversorgung kurz trennen.",
     "hilfe.sicherung": "Zurück zum vorherigen Stand: Die bei der Erstinstallation gespeicherte Sicherung lässt sich mit esptool an Adresse 0x0 zurückschreiben. Diese Seite schreibt keine Sicherung zurück.",
@@ -98,12 +99,10 @@ export const TEXTE = {
     "protokoll.titel": "Protokoll der Übertragung",
 
     "fuss.projekt": "Projekt und Anleitungen",
-    "fuss.quelle": "Quellpaket dieses Teststands",
+    "fuss.quelle": "Quellpaket dieser Version",
     "fuss.lizenzen": "Lizenzen des Flashers",
     "fuss.text": "Picardio steht unter GPL-3.0. Der Flasher verwendet esptool-js (Apache-2.0) und pako (MIT und Zlib). Gerätedaten bleiben im Browser.",
-    "test.hinweis": "V2-Teststand: CST3530-Unterstützung vorbereitet, noch nicht am V2-Gerät bestätigt. Bedienung und Webflasher-Update sind auf V1 bestätigt. Die Erstinstallation auf einem Werksgerät ist noch ungeprüft.",
     "test.board": "Ich habe das Waveshare ESP32-S3-Touch-LCD-2.8 (V1 oder V2). Die Modelle 2.8B und 2.8C sind nicht geeignet.",
-    "test.plan": "Kurzer Nutzertest und Rückmeldung",
     "test.diagnose": "Touchprotokoll lesen",
     "diagnose.titel": "Touchdiagnose",
     "diagnose.anleitung": "Picardio laufen lassen und andere serielle Programme schließen. „Protokoll lesen“ wählen, den USB-Anschluss auswählen und die Touchgesten testen. Der Zustand erscheint alle fünf Sekunden. Zum Flashen zuerst trennen.",
@@ -120,7 +119,7 @@ export const TEXTE = {
   },
   en: {
     "seite.titel": "Install Picardio",
-    "kopf.untertitel": "Make it play. Test firmware for the Waveshare ESP32-S3-Touch-LCD-2.8 with 16 MB flash, V1 and V2.",
+    "kopf.untertitel": "Make it play. Firmware for the Waveshare ESP32-S3-Touch-LCD-2.8 with 16 MB flash, V1 and V2.",
     "sprache.knopf": "Deutsch",
     "sprache.titel": "Auf Deutsch umschalten",
 
@@ -140,12 +139,12 @@ export const TEXTE = {
     "weg.erst.name": "The port is usually called “USB JTAG/serial debug unit”",
     "schritte.1": "Connect the board with a USB-C data cable as described above.",
     "schritte.2": "Choose “Connect” and select the port in the browser window.",
-    "schritte.3": "Check the device and installation mode. “Install” transfers the firmware and verifies the written data. Then follow the short user test.",
+    "schritte.3": "Check the device and installation mode. “Install” transfers the firmware and verifies the written data.",
     "schritte.erst": "For a first installation the page first reads the whole memory of the board as a backup of the factory firmware and offers it for saving. This takes a few minutes more.",
     "schritte.erhalten": "An update with a recognised Picardio layout keeps Wi-Fi settings, volume and stations. The application and startup greetings are replaced.",
 
     "browser.fehlt": "Web Serial is unavailable. Open this page over HTTPS or localhost in Chrome, Edge, Opera or Firefox version {firefox} or newer on a computer.",
-    "browser.ungeprueft": "For this test build, use Chrome, Edge, Opera or Firefox version {firefox} or newer on a computer. Phones and tablets are not supported.",
+    "browser.ungeprueft": "Please use Chrome, Edge, Opera or Firefox version {firefox} or newer on a computer. Phones and tablets are not supported.",
 
     "knopf.verbinden": "Connect",
     "knopf.installieren": "Install",
@@ -184,18 +183,18 @@ export const TEXTE = {
     "sicherung.danach": "After saving, “Install” erases settings, stations and old crash dumps. It then writes the bootloader, partition table, boot selection, application and startup greetings. “Cancel” restarts the board unchanged.",
 
     "fertig.titel": "Done",
-    "fertig.update": "Picardio {version} was transferred and the written data was verified. The device restarts. Wi-Fi settings, volume and stations are kept. Now check operation on the device.",
-    "fertig.erst": "Picardio {version} was transferred and the written data was verified. The device restarts. Set up Wi-Fi on the device, then follow the user test.",
+    "fertig.update": "Picardio {version} was transferred and the written data was verified. The device restarts. Wi-Fi settings, volume and stations are kept.",
+    "fertig.erst": "Picardio {version} was transferred and the written data was verified. The device restarts. Then set up Wi-Fi on the device.",
     "fertig.betrieb": "If the screen stays dark, press RESET on the board once or disconnect the power briefly.",
 
     "fehler.titel": "That did not work",
-    "fehler.keinAnschluss": "No port selected. Check the data cable and USB connection. If needed, hold BOOT, briefly press RESET and release BOOT. On Linux, permissions or a browser sandbox may block the port.",
+    "fehler.keinAnschluss": "No port selected. Check the data cable and USB connection. If needed, hold BOOT, briefly press RESET and release BOOT. On Linux, permissions or a browser sandbox may block the port. For Chrome from Flatpak, the remedy is below under “If something goes wrong”.",
     "fehler.falscherAnschluss": "The port does not match the integrated USB-Serial-JTAG interface. It was not opened. Select the port of the Waveshare ESP32-S3-Touch-LCD-2.8.",
     "fehler.verbindung": "The device does not respond. Close other programs using the port. Then hold BOOT, briefly press RESET, release BOOT and reconnect.",
     "fehler.falscherChip": "Found a {chip}, not an ESP32-S3. Nothing was written, the device restarts unchanged.",
     "fehler.revisionUnbekannt": "The chip revision could not be read. Nothing was written, the device restarts unchanged.",
     "fehler.flashUnbekannt": "The size of the flash memory could not be read. Nothing was written, the device restarts unchanged.",
-    "fehler.keineFassung": "This test firmware is not intended for {mb} MB flash. Picardio requires 16 MB here. Nothing was written, the device restarts unchanged.",
+    "fehler.keineFassung": "This firmware is not intended for {mb} MB flash. Picardio requires 16 MB here. Nothing was written, the device restarts unchanged.",
     "fehler.manifest": "The firmware list of this page could not be loaded or does not fit together. Please reload the page.",
     "fehler.download": "The file {name} could not be loaded completely. Nothing was written, the radio restarts unchanged.",
     "fehler.pruefsumme": "The loaded file {name} is damaged. Nothing was written, the radio restarts unchanged.",
@@ -207,6 +206,7 @@ export const TEXTE = {
 
     "hilfe.titel": "If something goes wrong",
     "hilfe.anschluss": "No port visible: check the USB-C data cable and close other serial programs. On Linux, check device permissions and the browser sandbox if applicable.",
+    "hilfe.flatpak": "Chrome from Flatpak on Linux shows no port: this Chrome lacks a read permission. Quit Chrome completely from its menu and start it in a terminal like this:",
     "hilfe.boot": "The device does not answer: hold BOOT on the board, press RESET briefly, release BOOT, then connect again.",
     "hilfe.dunkel": "The screen stays dark after an abort: press RESET on the board or disconnect the power briefly.",
     "hilfe.sicherung": "Back to the previous state: the backup saved during the first installation can be written back with esptool at address 0x0. This page does not write backups back.",
@@ -215,12 +215,10 @@ export const TEXTE = {
     "protokoll.titel": "Transfer log",
 
     "fuss.projekt": "Project and manuals (German)",
-    "fuss.quelle": "Source package of this test build",
+    "fuss.quelle": "Source package of this version",
     "fuss.lizenzen": "Flasher licences",
     "fuss.text": "Picardio is licensed under GPL-3.0. The flasher uses esptool-js (Apache-2.0) and pako (MIT and Zlib). Device data stays in your browser.",
-    "test.hinweis": "V2 test build: CST3530 support is prepared but has not yet been verified on V2 hardware. Controls and a web flasher update have been verified on V1. First installation on a factory device has not yet been tested.",
     "test.board": "I have the Waveshare ESP32-S3-Touch-LCD-2.8 (V1 or V2). Models 2.8B and 2.8C are not compatible.",
-    "test.plan": "Short user test and feedback",
     "test.diagnose": "Read touch log",
     "diagnose.titel": "Touch diagnostics",
     "diagnose.anleitung": "Leave Picardio running and close other serial programs. Choose “Read log”, select the USB port and test touch gestures. Status appears every five seconds. Disconnect before flashing.",

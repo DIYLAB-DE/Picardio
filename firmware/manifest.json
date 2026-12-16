@@ -1,10 +1,9 @@
 {
   "format": 1,
   "projekt": "Picardio",
-  "teststand": true,
   "chip": "ESP32-S3",
-  "version": "v26.12.06-v2-test.1",
-  "datum": "06.12.2026",
+  "version": "v26.12.16",
+  "datum": "16.12.2026",
   "quelle": "Picardio-Quellpaket.zip",
   "fassungen": [
     {
@@ -39,9 +38,9 @@
           "name": "firmware.bin",
           "adresse": 65536,
           "pfad": "firmware.bin",
-          "groesse": 2909504,
-          "sha256": "bdb99bc15e7b38ffcdc4903fe4e19f6cd93f9690310e64d4b7c2c22494a38337",
-          "md5": "188121dac5d4b98e376d4fa4cf664922"
+          "groesse": 3069520,
+          "sha256": "c6f1e8e271cefc4525586965925fc6d9bcb9328c9411655e5de06bf4ef7be5f7",
+          "md5": "e3f236bf1997d8e912870742cdfc23b9"
         },
         {
           "name": "spiffs.bin",

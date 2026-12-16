@@ -22,14 +22,13 @@ const TYP_DATEN = 1;
 export const KENNUNG_USB = { usbVendorId: 0x303a, usbProductId: 0x1001 };
 export const RADIO_KENNUNGEN = [KENNUNG_USB];
 
-/** Fehler mit Textschlüssel für die Oberfläche. werte füllt die Platzhalter des Textes, geschrieben sagt, ob schon in den Flash geschrieben wurde. */
+/** Fehler mit Textschlüssel für die Oberfläche. werte füllt die Platzhalter des Textes. */
 export class FlasherFehler extends Error {
-  constructor(schluessel, werte = {}, geschrieben = false) {
+  constructor(schluessel, werte = {}) {
     super(schluessel);
     this.name = "FlasherFehler";
     this.schluessel = schluessel;
     this.werte = werte;
-    this.geschrieben = geschrieben;
   }
 }
 
@@ -50,12 +49,22 @@ function pfadErlaubt(pfad) {
   return typeof pfad === "string" && pfad.length > 0 && !/^[\/\\]|[:\\]|(^|\/)\.\.(\/|$)/.test(pfad);
 }
 
-export const FIREFOX_AB = 160; // Mindestversion für den vorbereiteten Firefox-Testpfad
+export const FIREFOX_AB = 160; // Mindestversion für den vorbereiteten Firefox-Pfad
 
 /**
- * Browserauswahl für den Teststand: Chromium und Firefox ab FIREFOX_AB am Rechner mit Web Serial. Eine bestandene Hardwareprüfung wird dadurch nicht zugesagt.
+ * Ob der Browser auf einem Smartphone oder Tablet läuft. Android-Tablets können in navigator.userAgentData mobile false melden, deshalb zählt zusätzlich die Browserkennung. In der Desktopansicht gibt sich ein Android-Browser als Rechner aus und wird nicht erkannt.
+ * @param {{mobile?: boolean} | undefined} daten navigator.userAgentData, undefined in Browsern ohne diese Schnittstelle
+ * @param {string} kennung navigator.userAgent
+ * @returns {boolean} true für Smartphone oder Tablet
+ */
+export function istMobil(daten, kennung) {
+  return daten?.mobile === true || /Android|iPhone|iPad|iPod/i.test(kennung);
+}
+
+/**
+ * Browserauswahl: Chromium und Firefox ab FIREFOX_AB am Rechner mit Web Serial. Eine bestandene Hardwareprüfung wird dadurch nicht zugesagt.
  * @param {{serial: boolean, marken: string[] | null, mobil: boolean, firefox: number | null}} merkmale Web Serial vorhanden, Markennamen aus navigator.userAgentData (null, wenn der Browser sie nicht nennt), mobiles Gerät, Hauptversion von Firefox (null in anderen Browsern)
- * @returns {string | null} Textschlüssel des Hinweises, null für einen zugelassenen Testbrowser
+ * @returns {string | null} Textschlüssel des Hinweises, null für einen zugelassenen Browser
  */
 export function pruefeBrowser({ serial, marken, mobil, firefox }) {
   if (!serial) return "browser.fehlt";
@@ -89,7 +98,7 @@ export function pruefeManifest(manifest) {
   if (manifest === null || typeof manifest !== "object") ablehnen("kein Objekt");
   if (manifest.format !== MANIFEST_FORMAT) ablehnen("unbekanntes Format");
   if (manifest.chip !== CHIP_NAME) ablehnen("anderer Chip");
-  if (manifest.projekt !== "Picardio" || manifest.teststand !== true) ablehnen("kein Picardio-Teststand");
+  if (manifest.projekt !== "Picardio") ablehnen("kein Picardio-Manifest");
   for (const feld of ["version", "datum", "quelle"]) {
     if (typeof manifest[feld] !== "string" || manifest[feld] === "") ablehnen(`${feld} fehlt`);
   }

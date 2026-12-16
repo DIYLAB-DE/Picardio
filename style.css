@@ -230,6 +230,14 @@
       overflow-wrap: anywhere;
     }
 
+    code.befehl {
+      display: block;
+      margin-top: 4px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
     dl {
       display: grid;
       grid-template-columns: max-content 1fr;
