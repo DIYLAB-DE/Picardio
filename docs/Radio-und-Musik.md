@@ -36,7 +36,7 @@ Ein Tipp auf einen Musiktitel startet ihn. Die vorherige und nächste Taste wech
 
 ## Pause, Stopp und Wiederholung
 
-Die kleinen Tasten neben **DATEIEN** halten die Musik an oder stoppen sie. Pause erhält die aktuelle Position. Die mittlere große Wiedergabetaste startet beziehungsweise setzt die Wiedergabe fort. Während die Musik läuft, steuerst Du mit dieser Taste die Wiederholung.
+Die beiden rechten Tasten in der Reihe mit **DATEIEN** halten die Musik an oder stoppen sie. Pause erhält die aktuelle Position. Die mittlere große Wiedergabetaste startet beziehungsweise setzt die Wiedergabe fort. Während die Musik läuft, steuerst Du mit dieser Taste die Wiederholung.
 
 | Bedienung | Wirkung |
 | --- | --- |
@@ -52,6 +52,20 @@ Die kleinen Tasten neben **DATEIEN** halten die Musik an oder stoppen sie. Pause
 | [![Pause](bilder/bedienung/sd-pause.png)](bilder/bedienung/sd-pause.png) | [![Titelwiederholung](bilder/bedienung/sd-wiederholung-titel.png)](bilder/bedienung/sd-wiederholung-titel.png) | [![Listenwiederholung](bilder/bedienung/sd-wiederholung-liste.png)](bilder/bedienung/sd-wiederholung-liste.png) |
 
 Im Webportal sind die Wiederholungsmodi direkt auswählbar. Ein langer Tastendruck am Display wird ab ungefähr einer Sekunde sicher erkannt.
+
+## Zufallswiedergabe
+
+Die Taste mit den gekreuzten Pfeilen zwischen **DATEIEN** und Pause spielt Musik der ganzen Karte in zufälliger Reihenfolge. Picardio wählt dafür Ordner für Ordner zufällig, bis es auf einen Titel trifft.
+
+| Bedienung | Wirkung |
+| --- | --- |
+| Zufallstaste antippen | Zufallswiedergabe ein, die Taste leuchtet lila und ein zufälliger Titel startet sofort |
+| Rechte äußere Taste | Nächster zufälliger Titel |
+| Linke äußere Taste | Zurück zum vorher gespielten Titel |
+| Zufallstaste erneut antippen | Zufallswiedergabe aus, der laufende Titel spielt weiter |
+| Stopp, Radio, Kartenwechsel oder Auswahl unter **DATEIEN** | Zufallswiedergabe wird ausgeschaltet |
+
+Titel, die sich nicht abspielen lassen, überspringt Picardio. Nach fünf solchen Titeln in Folge endet die Zufallswiedergabe. Findet Picardio auf der Karte keinen Titel, erscheint **Keine Titel**. Die Titelwiederholung wirkt auch bei Zufall. Nach einem Neustart ist die Zufallswiedergabe aus. Im Webportal schaltest Du sie unter **Zufallswiedergabe** mit **Aus** und **Ein**.
 
 ## Ohne ausgewählten Titel
 

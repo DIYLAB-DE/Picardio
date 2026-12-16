@@ -11,6 +11,9 @@
 | Pfad oder Dateiname zu lang unter Windows | Einen kurzen lokalen Projektpfad verwenden, zum Beispiel `C:\Picardio` |
 | Download einer Abhängigkeit scheitert | Internetzugang und angegebene Fehler-URL prüfen. Danach denselben Build erneut starten |
 | Serieller Anschluss fehlt | Datenkabel, anderen USB-Port und Geräteanzeige prüfen. Unter Linux die udev-Regeln beachten |
+| Webflasher: „Verbinden“ bleibt gesperrt | Das Board auf der Seite bestätigen. Smartphones und Tablets sind nicht vorgesehen, einen Computer mit Chrome, Edge, Opera oder Firefox ab Version 160 verwenden |
+| Webflasher: In der Auswahl des Browsers erscheint kein Anschluss | Wie bei „Serieller Anschluss fehlt“. Unter Linux zeigt Chrome aus Flatpak ohne ein zusätzliches Leserecht nie einen Anschluss. Chrome über sein Menü ganz beenden, ein geschlossenes Fenster allein reicht nicht. Dann im Terminal mit `flatpak run --filesystem=/run/udev:ro com.google.Chrome` starten und den Webflasher erneut öffnen. Das Leserecht gilt, bis Chrome beendet wird |
+| Webflasher: Bildschirm bleibt nach der Installation dunkel | Am Board einmal RESET drücken oder die Versorgung kurz trennen |
 | Anschluss bereits belegt | Andere serielle Monitore schließen und richtigen Port auswählen |
 | Board lässt sich nicht flashen | BOOT halten, RESET kurz drücken, BOOT loslassen. Port erneut bestimmen |
 | Startbegrüßung fehlt | Lautstärke prüfen, dann `buildfs` und `uploadfs` wie in der Anleitung ausführen |
@@ -19,7 +22,7 @@ Die vollständigen Befehle stehen in der [Erstinstallation](Picardio-Ersteinrich
 
 ## Display und Touch
 
-Ein sichtbares Bild bei funktionslosem Touch kann auf die falsche Boardrevision hinweisen. Picardio unterstützt **V1 mit CST328**. **V2 mit CST3530** benötigt eine eigene Anpassung. Beide Varianten haben dieselbe Displayauflösung. Prüfe die Rückseitenkennzeichnung und den [Herstellerhinweis](https://docs.waveshare.com/ESP32-S3-Touch-LCD-2.8).
+Ein sichtbares Bild bei funktionslosem Touch kann auf ein nicht passendes Board hinweisen. Picardio unterstützt **V1 mit CST328** und **V2 mit CST3530** und erkennt die Boardversion beim Start selbst. Die Modelle 2.8B und 2.8C sind nicht geeignet. Prüfe die Rückseitenkennzeichnung und den [Herstellerhinweis](https://docs.waveshare.com/ESP32-S3-Touch-LCD-2.8). **Touchprotokoll lesen** im [Webflasher](https://diylab-de.github.io/Picardio/) zeigt den erkannten Touchcontroller und speichert ein Protokoll ohne WLAN-Namen, Adressen und Dateipfade. Es lässt sich einer Fehlermeldung in den [GitHub-Issues](https://github.com/DIYLAB-DE/Picardio/issues) beilegen.
 
 Die automatische Drehung arbeitet in zwei Hochformatlagen. Lege das Gerät nicht flach, wenn Du die Lageerkennung prüfen möchtest. Während einer Berührung bleibt die Orientierung stehen. Die Helligkeit lässt sich im Webportal unter SETUP einstellen.
 

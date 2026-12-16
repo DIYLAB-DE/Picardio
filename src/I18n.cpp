@@ -284,6 +284,7 @@ namespace
         {"MAC-Adresse kopiert.", "MAC address copied."},
         {"Bitte die markierte Adresse manuell kopieren.", "Please copy the selected address manually."},
         {"Nicht verfügbar", "Unavailable"},
+        {"Zufallswiedergabe", "Shuffle"},
     };
 
     static_assert(sizeof(TEXTS) / sizeof(TEXTS[0]) == static_cast<size_t>(UiText::Count), "Textkatalog und Schlüsselzahl stimmen nicht überein");

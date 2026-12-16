@@ -87,6 +87,7 @@ void WebService::poll(uint32_t now, const void *permittedFrame)
     value.trackCount = m_player.count();
     value.trackIndex = m_player.current();
     value.repeat = m_player.repeatMode();
+    value.shuffle = m_player.shuffle();
     value.folder = m_player.folderState();
     if (const auto *selected = m_player.selected()) stringutils::safeCopyUtf8(value.selectedFile, selected->name);
     xQueueOverwrite(m_controls, &value);
@@ -119,6 +120,7 @@ bool WebService::execute(const WebProtocol::Command &c)
     case A::Language: return m_language.request(static_cast<Language>(c.first));
     case A::Brightness: return m_brightness.request(c.first);
     case A::SdRepeat: return m_player.setRepeatMode(static_cast<SdController::RepeatMode>(c.first));
+    case A::SdShuffle: return m_player.setShuffle(c.first == 1);
     }
     return false;
 }
@@ -346,6 +348,7 @@ esp_err_t WebService::state(httpd_req_t *request, bool setup)
     const auto brightness = m_brightness.snapshot();
     number("brightness", brightness.percent); number("brightnessState", static_cast<unsigned>(brightness.state));
     number("brightnessRevision", brightness.revision); number("sdRepeat", static_cast<unsigned>(controls.repeat));
+    number("sdShuffle", controls.shuffle);
     number("screenshotAvailable", m_screenshot.state() != WebScreenshot::State::Unavailable);
     number("source", static_cast<unsigned>(audio.source)); number("state", static_cast<unsigned>(audio.state)); number("generation", audio.generation);
     number("volume", audio.volume); number("elapsed", audio.elapsed); number("duration", audio.duration);

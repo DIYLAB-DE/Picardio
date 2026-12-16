@@ -37,6 +37,15 @@ struct SdBrowserSnapshot
     char path[256] = "/";
 };
 
+/** @brief Kopiertes Ergebnis einer Zufallssuche über die ganze Karte. Der Eintrag gilt nur im Zustand Found. */
+struct SdRandomSnapshot
+{
+    enum class State : uint8_t { Idle, Searching, Found, NotFound, Error };
+    State state = State::Idle;
+    uint32_t requestId = 0, generation = 0;
+    SdFileEntry entry;
+};
+
 /** @brief Kartenlebenszyklus und Browser im Worker, Dateiwiedergabe mit exklusivem Audio-Nutzungsrecht. */
 class SdService
 {
@@ -55,6 +64,15 @@ public:
     bool entry(uint32_t requestId, size_t index, SdFileEntry &out) const;
     /** @brief Kopiert bestätigte Audiodateien ohne Warten. false lässt Puffer und Anzahl unverändert. */
     bool copyTracks(uint32_t requestId, SdFileEntry *out, size_t capacity, size_t &count) const;
+    /**
+     * @brief Fordert im Worker einen zufälligen Titel der ganzen Karte an. Kein I/O, eine ältere Suche wird entwertet.
+     * @return Kennung der Suche, null ohne bereite Karte. Browseraufträge bleiben unberührt.
+     */
+    uint32_t pickRandom();
+    /** @brief Holt den Stand der letzten Zufallssuche ohne Warten oder Karten-I/O. */
+    SdRandomSnapshot randomPick() const;
+    /** @brief Entwertet eine laufende Zufallssuche, ihr Ergebnis wird nicht mehr veröffentlicht. */
+    void cancelRandom() { m_randomId.fetch_add(1); }
     /** @brief Übergibt einen Coverauftrag ohne Dateizugriff aus dem Audioworker. */
     bool requestCover(const SdCoverRequest &request);
     /** @brief Entwertet Coverarbeit bei einem neuen Quellbefehl. */
@@ -73,7 +91,7 @@ public:
     bool acquireFile(uint32_t generation);
     /** @brief Gibt das Nutzungsrecht erst nach dem Schließen aller Decoder-Dateihandles frei. */
     void releaseFile();
-    /** @brief Serialisiert Karten-I/O, ausschließlich für SD- und Audioworker, niemals für UI-Aufrufe. */
+    /** @brief Serialisiert Karten-I/O, ausschließlich für SD- und Audioworker, niemals für UI-Aufrufe. Die Lese-Task des Decoders liest eine Audiodatei nach dem Kopf ohne diese Sperre, gleichzeitige Zugriffe sichern FATFS und Kartentreiber ab. */
     void lockIo();
     /** @brief Gibt die I/O-Serialisierung frei. */
     void unlockIo();
@@ -83,10 +101,14 @@ private:
     void run();
     bool inspectRoot(SdSnapshot &status);
     bool findSample(SdSnapshot &status, const char *path, unsigned depth, uint32_t &entries);
+    struct RandomRequest { uint32_t id, generation; };
+    /** @brief Geht von der Wurzel Ordner für Ordner zu einem zufälligen Eintrag, bis ein Titel erreicht ist. Nur im Worker, liest nach m_work. @return Found, NotFound, Error oder Searching bei Abbruch. */
+    SdRandomSnapshot::State walkRandom(const RandomRequest &request, SdFileEntry &out);
     QueueHandle_t m_requests = nullptr;
     QueueHandle_t m_status = nullptr;
     struct BrowseRequest { uint32_t id, generation; char path[256]; };
     QueueHandle_t m_browseRequests = nullptr, m_browserStatus = nullptr;
+    QueueHandle_t m_randomRequests = nullptr, m_randomStatus = nullptr; ///< Zufallssuche getrennt vom Browser, je ein Platz
     SemaphoreHandle_t m_ioMutex = nullptr, m_browserMutex = nullptr;
     SdFileEntry *m_entries = nullptr, *m_work = nullptr;
     SdCoverService *m_cover = nullptr;
@@ -94,6 +116,7 @@ private:
     uint32_t m_cacheId = 0;
     size_t m_cacheCount = 0;
     std::atomic<uint32_t> m_requestId{0}, m_generation{1};
+    std::atomic<uint32_t> m_randomId{0}; ///< Kennung der gültigen Zufallssuche, jede neue Suche oder Absage erhöht sie
     std::atomic<bool> m_ready{false}, m_audioUsing{false};
 };
 

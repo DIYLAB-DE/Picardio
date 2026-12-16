@@ -38,6 +38,8 @@ private:
     void cover();
     void progress();
     void pause();
+    /** @brief Zeichnet die Zufallstaste: aus dunkel mit hellem Symbol, an lila mit dunklem Symbol, ohne bereite Karte gedimmt. */
+    void shuffleKey();
     void files();
     void footer();
     void openFiles();
@@ -56,6 +58,7 @@ private:
     SdController::RepeatMode m_repeatMode = SdController::RepeatMode::Off;
     Language m_language = Language::German;
     bool m_files = false, m_force = true;
+    bool m_shuffle = false; ///< Zuletzt gezeichneter Zufallszustand
     unsigned m_page = 0;
     size_t m_count = 0, m_current = 0;
     char m_selectedPath[256] = {};

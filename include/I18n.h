@@ -305,6 +305,7 @@ enum class UiText : uint16_t
     WifiMacCopied,
     WifiMacCopyFailed,
     WifiMacUnavailable,
+    Shuffle,             ///< Zufallswiedergabe von der ganzen Karte
     Count                ///< Anzahl der Texte, kein gültiger Schlüssel
 };
 

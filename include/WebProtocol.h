@@ -9,7 +9,7 @@
 namespace WebProtocol
 {
     constexpr size_t STATION_EDIT_BODY_MAX = 2 + 10 + (STATION_SHORTNAME_SIZE - 1) + (STATION_NAME_SIZE - 1) + (STATION_URL_SIZE - 1) + 4;
-    enum class Action : uint8_t { RadioPlay, RadioStop, RadioPrevious, RadioNext, Quieter, Louder, Station, Favorite, Filter, SdOpen, SdParent, SdSelect, SdFolder, SdPlay, SdStop, SdPrevious, SdNext, Language, Brightness, SdRepeat };
+    enum class Action : uint8_t { RadioPlay, RadioStop, RadioPrevious, RadioNext, Quieter, Louder, Station, Favorite, Filter, SdOpen, SdParent, SdSelect, SdFolder, SdPlay, SdStop, SdPrevious, SdNext, Language, Brightness, SdRepeat, SdShuffle };
     struct Command { Action action = Action::RadioStop; uint32_t first = 0, second = 0; };
     /** @brief Prüft einen vollständigen Befehl, inklusive Argumentzahl und Zahlenüberlauf. */
     bool parse(const char *text, Command &out);

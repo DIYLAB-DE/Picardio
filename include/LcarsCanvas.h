@@ -18,7 +18,7 @@ public:
     bool begin();
     /** @brief Zeichnet den gemeinsamen LCARS-Grundrahmen in den Puffer, ohne Displaytransfer. */
     void frame();
-    /** @brief Gemeinsame leicht gerundete Symboltaste in nativer Größe. */
+    /** @brief Gemeinsame leicht gerundete Symboltaste in nativer Größe, die Rechteckfläche wird vorher mit BACKGROUND gelöscht. */
     void button(const LcarsLayout::Rect &rect, UiAssets::Icon icon, uint32_t background, uint32_t color);
     /** @brief Markiert die aktuelle Menüansicht orange mit runder Ecke oben rechts, andere Einträge bleiben rechteckig. */
     void navigation(const LcarsLayout::Rect &rect, bool active, uint32_t idleColor);

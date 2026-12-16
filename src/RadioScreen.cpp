@@ -676,6 +676,8 @@ void RadioScreen::drawWifi()
     m_canvas.text(m_network.stationMac[0] ? m_network.stationMac : label(UiText::WifiMacUnavailable),
                   Font::Body, CONTENT_LEFT, WIFI_MAC_VALUE_Y, TEXT);
     const bool disabled = m_network.result == WifiSnapshot::Result::Testing;
+    // WIFI_ACTION liegt außerhalb von WIFI_CONTENT. Ohne Löschen mischten die AA-Ecken beim Wechsel zwischen Dunkel und Apricot mit der vorigen Tastenfarbe.
+    m_canvas.surface().fillRect(WIFI_ACTION.x, WIFI_ACTION.y, WIFI_ACTION.w, WIFI_ACTION.h, BACKGROUND);
     m_canvas.surface().fillSmoothRoundRect(WIFI_ACTION.x, WIFI_ACTION.y, WIFI_ACTION.w, WIFI_ACTION.h, ELEMENT_RADIUS, disabled ? BUTTON : APRICOT);
     m_canvas.text(label(m_network.setupActive ? UiText::WifiSetupStop : UiText::WifiSetupStart), Font::Label,
                   WIFI_ACTION.x + WIFI_ACTION.w / 2, WIFI_ACTION.y + WIFI_ACTION.h / 2, disabled ? DIM : BACKGROUND, Datum::middle_center);

@@ -8,7 +8,7 @@
 namespace UiAssets
 {
     enum class Font : uint8_t { Label, Heading, Station, Small, Body, Clock, Count };
-    enum class Icon : uint8_t { Play, Stop, Previous, Next, List, Star, StarOutline, Up, Down, Minus, Plus, Volume, Pause, Folder, Count };
+    enum class Icon : uint8_t { Play, Stop, Previous, Next, List, Star, StarOutline, Up, Down, Minus, Plus, Volume, Pause, Folder, Shuffle, Count };
     struct FontSource { const uint8_t *data; size_t size; };
     constexpr int ICON_SIZE = 24;
     constexpr int COVER_SYMBOL_SIZE = 48;

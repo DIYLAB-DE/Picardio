@@ -23,9 +23,9 @@ def generate(destination):
     resources['texts.js'] = ('window.PICARDIO_TEXTS=' + json.dumps(texts, ensure_ascii=False, separators=(',', ':')) + ';\n').encode()
     colors = re.findall(r'constexpr uint32_t (\w+) = 0x([0-9A-F]{6})', (ROOT / 'include/LcarsPalette.h').read_text())
     resources['theme.css'] = (':root{' + ''.join('--' + key.lower() + ':#' + value + ';' for key, value in colors) + '}\n').encode()
-    resources['antonio.ttf'] = (ROOT / 'assets/fonts/Antonio[wght].ttf').read_bytes()
+    resources['oswald.ttf'] = (ROOT / 'assets/fonts/Oswald[wght].ttf').read_bytes()
     resources['noto.ttf'] = (ROOT / 'assets/fonts/NotoSans-Regular.ttf').read_bytes()
-    resources['OFL-Antonio.txt'] = (ROOT / 'assets/fonts/OFL-Antonio.txt').read_bytes()
+    resources['OFL-Oswald.txt'] = (ROOT / 'assets/fonts/OFL-Oswald.txt').read_bytes()
     resources['OFL-NotoSans.txt'] = (ROOT / 'assets/fonts/OFL-NotoSans.txt').read_bytes()
     resources['OFL-Dosis.txt'] = (ROOT / 'assets/fonts/OFL-Dosis.txt').read_bytes()
     for page in ('index.html', 'setup.html'):

@@ -44,7 +44,7 @@ Eine Datei mit ungültigem Aufbau wird mit einer Fehlermeldung abgewiesen. Namen
 
 ## SD-Player
 
-**SD-PLAYER** bietet Wiedergabe, Pause, Stopp, Titelwechsel und die Wiederholungsmodi **Aus**, **Titel** und **Alle**. Der Dateibereich zeigt den aktuellen Ordner. Ein Ordner lässt sich öffnen oder über seine gesonderte Wiedergabetaste als Folge starten. Die Zurücktaste führt zum Elternordner. **Neu einlesen** aktualisiert den Ordnerinhalt.
+**SD** öffnet den SD-Player. Er bietet Wiedergabe, Pause, Stopp, Titelwechsel, die Wiederholungsmodi **Aus**, **Titel** und **Alle** sowie die Zufallswiedergabe mit **Aus** und **Ein**. Der Dateibereich zeigt den aktuellen Ordner. Ein Ordner lässt sich öffnen oder über seine gesonderte Wiedergabetaste als Folge starten. Die Zurücktaste führt zum Elternordner. **Neu einlesen** aktualisiert den Ordnerinhalt.
 
 | SD-Musik und Dateibrowser | Handy |
 | --- | --- |

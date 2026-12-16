@@ -31,6 +31,7 @@ private:
         bool favorites = false;
         uint16_t trackCount = 0, trackIndex = 0;
         SdController::RepeatMode repeat = SdController::RepeatMode::Off;
+        bool shuffle = false;
         SdController::FolderState folder = SdController::FolderState::None;
         char selectedFile[128] = {};
     };

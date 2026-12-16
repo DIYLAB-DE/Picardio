@@ -22,7 +22,44 @@ namespace
 {
     constexpr uint32_t PCM_TIMEOUT_MS = 15000;
     constexpr uint32_t WIFI_TIMEOUT_MS = 30000;
+    constexpr size_t MAX_TRACK_DIGITS = 3; ///< Längste Track- oder CD-Nummer am Anfang eines Dateinamens
     RadioService *pcmOwner = nullptr;
+
+    /** @brief Erkennt UTF-16-Text, den der Decoder ohne Wandlung weitergegeben hat. Er beginnt mit der Byte-Reihenfolge-Markierung, roh als FF FE oder FE FF oder nach Latin-1-Wandlung als „ÿþ“ oder „þÿ“. Vom Text selbst steht höchstens das erste Zeichen da, weil die Kopie am ersten Nullbyte endet. Betroffen sind zum Beispiel Textframes in ID3v2.2-Tags, deren Kodierbyte der Decoder nicht auswertet. */
+    bool unconvertedUtf16(const char *value)
+    {
+        const auto *bytes = reinterpret_cast<const unsigned char *>(value);
+        if (bytes[0] == 0xFF) return bytes[1] == 0xFE;
+        if (bytes[0] == 0xFE) return bytes[1] == 0xFF;
+        // „ÿ“ ist C3 BF, „þ“ ist C3 BE. Jedes Byte wird erst gelesen, wenn das vorige kein Nullbyte war.
+        return bytes[0] == 0xC3 && (bytes[1] == 0xBF || bytes[1] == 0xBE) && bytes[2] == 0xC3 && bytes[3] == (bytes[1] == 0xBF ? 0xBE : 0xBF);
+    }
+
+    /** @brief Anzahl der Ziffern am Textanfang, höchstens MAX_TRACK_DIGITS. */
+    size_t trackDigits(const char *text)
+    {
+        size_t count = 0;
+        while (count < MAX_TRACK_DIGITS && text[count] >= '0' && text[count] <= '9') ++count;
+        return count;
+    }
+
+    /** @brief Ersatztitel aus dem Dateinamen ohne Ordner, Endung und führende Tracknummer wie „03 “, „03 - “, „03. “ oder „2-03 “ mit CD-Nummer. Ohne Trenner hinter der Nummer oder ohne übrigen Namen bleibt der Name bis auf die Endung erhalten. */
+    void titleFromPath(const char *path, char (&title)[sizeof(RadioSnapshot::title)])
+    {
+        const char *slash = strrchr(path, '/');
+        const char *name = slash ? slash + 1 : path;
+        const char *end = strrchr(name, '.');
+        if (!end || end == name) end = name + strlen(name);
+        const size_t digits = trackDigits(name);
+        const char *number = name + digits;
+        if (digits && (*number == '-' || *number == '.' || *number == '_') && trackDigits(number + 1)) number += 1 + trackDigits(number + 1);
+        const char *text = number;
+        while (*text == ' ' || *text == '-' || *text == '.' || *text == '_') ++text;
+        const char *start = digits && text > number && text < end ? text : name;
+        stringutils::safeCopyUtf8(title, start);
+        const size_t length = static_cast<size_t>(end - start);
+        if (length < strlen(title)) title[length] = '\0';
+    }
 }
 
 void audio_visualizer_process_i2s(int32_t *samples, int16_t frames, bool *continueI2S)
@@ -213,9 +250,24 @@ void RadioService::run()
             constexpr const char *titleKeys[] = {"Title: ", "TITLE=", "Title/Songname/Content description: "};
             constexpr const char *artistKeys[] = {"Artist: ", "ARTIST=", "Lead artist(s)/Lead performer(s)/Soloist(s)/Performing group: "};
             for (const char *key : titleKeys)
-                if (!strncasecmp(message.msg, key, strlen(key))) stringutils::safeCopyUtf8(status.title, message.msg + strlen(key));
+            {
+                if (strncasecmp(message.msg, key, strlen(key))) continue;
+                const char *value = message.msg + strlen(key);
+                if (!unconvertedUtf16(value)) stringutils::safeCopyUtf8(status.title, value);
+                else
+                {
+                    // Ein früher gelieferter lesbarer Titel bleibt stehen.
+                    if (!status.title[0]) titleFromPath(status.filePath, status.title);
+                    Serial.printf("ID3 Titel verworfen, UTF-16 ohne Wandlung. Anzeige: %s\n", status.title);
+                }
+            }
             for (const char *key : artistKeys)
-                if (!strncasecmp(message.msg, key, strlen(key))) stringutils::safeCopyUtf8(status.artist, message.msg + strlen(key));
+            {
+                if (strncasecmp(message.msg, key, strlen(key))) continue;
+                const char *value = message.msg + strlen(key);
+                if (!unconvertedUtf16(value)) stringutils::safeCopyUtf8(status.artist, value);
+                else Serial.println("ID3 Interpret verworfen, UTF-16 ohne Wandlung.");
+            }
             for (char *field : {status.title, status.artist})
             {
                 for (char *p = field; *p; ++p)
@@ -255,11 +307,7 @@ void RadioService::run()
         m_outputAllowed.store(false);
         acceptEvents = false;
         if (fileLease) m_sd->lockIo();
-        if (fileLease || flashMounted)
-        {
-            // Dieser Decoder schließt pausierte Dateien nur bei gesetztem Laufzustand.
-            if (!audio.isRunning()) audio.pauseResume();
-        }
+        // stopSong() schließt die Datei auch aus der Pause und wartet dabei auf einen laufenden Block der Lese-Task des Decoders. Karte und SPIFFS werden erst danach freigegeben.
         audio.stopSong();
         audio.loop();
         if (fileLease)

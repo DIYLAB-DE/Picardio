@@ -10,7 +10,7 @@ bool WebProtocol::routeAllowed(bool setup, bool post, const char *path)
                             !is("/api/wifi") && !is("/api/wifi/scan");
     if (setup) return is("/") || is("/setup.html") || is("/api/state") || is("/api/wifi/scan") ||
                       is("/setup.js") || is("/wifi.js") || is("/texts.js") || is("/app.css") || is("/theme.css") ||
-                      is("/antonio.ttf") || is("/noto.ttf") || is("/OFL-Antonio.txt") || is("/OFL-NotoSans.txt") || is("/OFL-Dosis.txt");
+                      is("/oswald.ttf") || is("/noto.ttf") || is("/OFL-Oswald.txt") || is("/OFL-NotoSans.txt") || is("/OFL-Dosis.txt");
     return !is("/setup.html") && !is("/setup.js") && !is("/wifi.js") && !is("/api/wifi/scan");
 }
 
@@ -73,7 +73,7 @@ bool WebProtocol::parse(const char *text, Command &out)
         {"sd.select", Action::SdSelect, 2}, {"sd.folder", Action::SdFolder, 2},
         {"sd.play", Action::SdPlay, 0}, {"sd.stop", Action::SdStop, 0},
         {"sd.previous", Action::SdPrevious, 0}, {"sd.next", Action::SdNext, 0}, {"language", Action::Language, 1},
-        {"brightness", Action::Brightness, 1}, {"sd.repeat", Action::SdRepeat, 1}
+        {"brightness", Action::Brightness, 1}, {"sd.repeat", Action::SdRepeat, 1}, {"sd.shuffle", Action::SdShuffle, 1}
     };
     for (const auto &spec : specs)
     {
@@ -86,6 +86,7 @@ bool WebProtocol::parse(const char *text, Command &out)
         if (spec.action == Action::Favorite && value.second > 1) return false;
         if (spec.action == Action::Brightness && (value.first < 5 || value.first > 100)) return false;
         if (spec.action == Action::SdRepeat && value.first > 2) return false;
+        if (spec.action == Action::SdShuffle && value.first > 1) return false;
         if ((spec.action == Action::SdSelect || spec.action == Action::SdFolder) && (!value.first || value.second >= SdDirectory::MAX_ENTRIES)) return false;
         out = value;
         return true;

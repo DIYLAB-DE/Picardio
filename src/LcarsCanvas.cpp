@@ -67,6 +67,8 @@ void LcarsCanvas::frame()
 
 void LcarsCanvas::button(const LcarsLayout::Rect &rect, UiAssets::Icon symbol, uint32_t background, uint32_t color)
 {
+    // Die AA-Ecken mischen mit dem vorhandenen Pixel. Ohne Löschen bliebe beim Farbwechsel ein Rand der vorigen Tastenfarbe stehen.
+    m_sprite.fillRect(rect.x, rect.y, rect.w, rect.h, LcarsTheme::BACKGROUND);
     m_sprite.fillSmoothRoundRect(rect.x, rect.y, rect.w, rect.h, LcarsLayout::ELEMENT_RADIUS, background);
     icon(symbol, rect.x + (rect.w - UiAssets::ICON_SIZE) / 2, rect.y + (rect.h - UiAssets::ICON_SIZE) / 2, color, background);
 }

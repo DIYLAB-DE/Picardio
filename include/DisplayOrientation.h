@@ -2,7 +2,7 @@
 #define PICARDIO_DISPLAY_ORIENTATION_H
 
 #include "Qmi8658.h"
-#include "TouchCst328.h"
+#include "TouchController.h"
 
 /** @brief Entprellt die beiden Hochformatlagen ohne Buszugriff oder Zeichenoperationen. */
 class DisplayOrientation

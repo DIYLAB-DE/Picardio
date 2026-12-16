@@ -79,6 +79,7 @@ UiText SdPlayerScreen::stateText() const
     case SdController::FolderState::Empty: return UiText::FolderEmpty;
     case SdController::FolderState::Error: return UiText::SdReadError;
     case SdController::FolderState::Limited: return UiText::BrowserLimited;
+    case SdController::FolderState::NoTracks: return UiText::NoTracks;
     default: break;
     }
     if (m_sound.source == RadioSnapshot::Source::Greeting) return UiText::Greeting;
@@ -209,6 +210,12 @@ void SdPlayerScreen::pause()
                     available ? TEXT : DIM);
 }
 
+void SdPlayerScreen::shuffleKey()
+{
+    const bool available = m_shuffle || (m_controller.ready() && m_card.state == SdSnapshot::State::Ready);
+    m_canvas.button(SD_SHUFFLE, Icon::Shuffle, m_shuffle ? LILAC : BUTTON, m_shuffle ? BACKGROUND : available ? TEXT : DIM);
+}
+
 void SdPlayerScreen::files()
 {
     m_canvas.surface().fillRect(LIST_AREA.x, LIST_AREA.y, LIST_AREA.w, LIST_AREA.h, BACKGROUND);
@@ -272,6 +279,7 @@ void SdPlayerScreen::draw()
         m_canvas.surface().fillSmoothRoundRect(SD_FILES.x, SD_FILES.y, SD_FILES.w, SD_FILES.h, ELEMENT_RADIUS, LILAC);
         m_canvas.text(label(UiText::TitleFiles), Font::Label, SD_FILES.x + SD_FILES.w / 2,
                       SD_FILES.y + SD_FILES.h / 2, BACKGROUND, Datum::middle_center);
+        shuffleKey();
         pause();
         m_canvas.button(SD_STOP, Icon::Stop, BUTTON, TEXT);
     }
@@ -340,6 +348,11 @@ SdPlayerScreen::Navigation SdPlayerScreen::touch(const TouchGesture::Event &even
     }
     if (hit(HEADER_VOLUME)) return Navigation::Controls;
     if (hit(SD_FILES)) openFiles();
+    else if (hit(SD_SHUFFLE))
+    {
+        m_controller.setShuffle(!m_controller.shuffle());
+        refresh(m_sound, m_language);
+    }
     else if (hit(SD_PAUSE)) m_controller.request(SdController::Action::Pause);
     else if (hit(SD_STOP)) m_controller.request(SdController::Action::Stop);
     else if (hit(TRANSPORT[0])) m_controller.request(SdController::Action::Previous);
@@ -375,6 +388,7 @@ void SdPlayerScreen::refresh(const RadioSnapshot &sound, Language language)
     const bool progressChanged = sound.elapsed != m_sound.elapsed || sound.duration != m_sound.duration;
     const bool volumeChanged = sound.volume != m_sound.volume;
     const bool repeatChanged = m_repeatMode != m_controller.repeatMode();
+    const bool shuffleChanged = m_shuffle != m_controller.shuffle();
     const bool browserChanged = browser.requestId != m_browser.requestId || browser.generation != m_browser.generation || browser.state != m_browser.state || browser.count != m_browser.count;
     const bool full = m_force || language != m_language;
     m_force = false;
@@ -382,6 +396,7 @@ void SdPlayerScreen::refresh(const RadioSnapshot &sound, Language language)
     m_cover = cover;
     m_folderState = m_controller.folderState();
     m_repeatMode = m_controller.repeatMode();
+    m_shuffle = m_controller.shuffle();
     m_count = m_controller.count(); m_current = m_controller.current();
     stringutils::safeCopyUtf8(m_selectedPath, path);
     if (full) { draw(); return; }
@@ -397,6 +412,7 @@ void SdPlayerScreen::refresh(const RadioSnapshot &sound, Language language)
     else
     {
         if (stateChanged || selectionChanged) { status(); transport(sound, true); pause(); m_canvas.flush(STATUS_AREA); m_canvas.flush(TRANSPORT_AREA); m_canvas.flush(SD_PAUSE); }
+        if (stateChanged || shuffleChanged) { shuffleKey(); m_canvas.flush(SD_SHUFFLE); }
         if (infoChanged || stateChanged || coverChanged) { info(); m_canvas.flush(SD_INFO); }
         if (progressChanged || stateChanged) { progress(); m_canvas.flush(SD_PROGRESS); }
         if (repeatChanged && !stateChanged && !selectionChanged) { transport(sound, true); m_canvas.flush(TRANSPORT_AREA); }

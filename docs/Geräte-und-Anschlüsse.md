@@ -4,11 +4,11 @@
 
 ## Das passende Board
 
-Picardio ist für das **Waveshare ESP32-S3-Touch-LCD-2.8 V1 mit CST328** eingerichtet. Die genaue Hersteller-SKU lautet **27690**. BerryBase führt das Board als **WS-27690**. Unter diesem [BerryBase-Angebot](https://www.berrybase.de/waveshare-esp32-s3-2.8-display-240x320-5-punkt-touch-wifi-ble-5-dual-core-240-mhz-16mb) wurde das verwendete Gerät bezogen.
+Picardio ist für das **Waveshare ESP32-S3-Touch-LCD-2.8** mit 16 MB Flash in den Boardversionen **V1 mit CST328** und **V2 mit CST3530** eingerichtet. Die genaue Hersteller-SKU lautet **27690**. BerryBase führt das Board als **WS-27690**. Unter diesem [BerryBase-Angebot](https://www.berrybase.de/waveshare-esp32-s3-2.8-display-240x320-5-punkt-touch-wifi-ble-5-dual-core-240-mhz-16mb) wurde das verwendete Gerät bezogen.
 
-**Die Revision muss zusätzlich geprüft werden.** Waveshare hat V1 abgekündigt und liefert laut [Hersteller-Wiki](https://docs.waveshare.com/ESP32-S3-Touch-LCD-2.8) seit dem 5. Juni 2026 V2 aus. Beide verwenden ST7789 als Displaycontroller. V1 besitzt **CST328**, V2 **CST3530** als Touchcontroller. Die Rückseitenkennzeichnung unterscheidet die Revisionen. **Picardio unterstützt V2 derzeit nicht.** Eine gleiche Produktbezeichnung oder SKU ist deshalb keine Zusage für passende Restbestände.
+**Picardio erkennt die Boardversion beim Start selbst.** Waveshare hat V1 abgekündigt und liefert laut [Hersteller-Wiki](https://docs.waveshare.com/ESP32-S3-Touch-LCD-2.8) seit dem 5. Juni 2026 V2 aus. Beide verwenden ST7789 als Displaycontroller. V1 besitzt **CST328**, V2 **CST3530** als Touchcontroller. Die Rückseitenkennzeichnung unterscheidet die Revisionen. Die Modelle **ESP32-S3-Touch-LCD-2.8B** und **2.8C** sind andere Boards und für Picardio nicht geeignet.
 
-Ein weiteres Angebot ist [Amazon, ASIN B0D8KKRV5V](https://www.amazon.de/Waveshare-Capacitive-Development-Dual-Core-Processor/dp/B0D8KKRV5V). Die aktuell gelieferte Revision dieses Angebots ist nicht bestätigt. Vor einer Bestellung ausdrücklich **V1 mit CST328** beim Händler bestätigen lassen. Preise und Verfügbarkeit können sich ändern.
+Ein weiteres Angebot ist [Amazon, ASIN B0D8KKRV5V](https://www.amazon.de/Waveshare-Capacitive-Development-Dual-Core-Processor/dp/B0D8KKRV5V). Welche Boardversion dieses Angebot liefert, ist nicht bestätigt, Picardio läuft auf V1 und V2. Vor einer Bestellung darauf achten, dass es das Modell 2.8 ohne B- oder C-Zusatz ist. Preise und Verfügbarkeit können sich ändern.
 
 ## Technische Daten
 
@@ -21,6 +21,7 @@ Die Hardwareangaben stammen aus den verlinkten Herstellerunterlagen. Die Spalte 
 | Interner Speicher | 512 KB SRAM, 384 KB ROM | System und Dienste |
 | Display | 2,8 Zoll IPS, 240 × 320 Pixel, ST7789 | Hochformat, um 180 Grad drehbar |
 | Touch V1 | Kapazitiv, CST328, bis fünf Kontakte | Einfingerbedienung und Wischgesten |
+| Touch V2 | Kapazitiv, CST3530 | Einfingerbedienung und Wischgesten |
 | WLAN | 2,4 GHz, IEEE 802.11 b/g/n | Internetradio, Zeitabgleich und Webportal |
 | Bluetooth | BLE 5 in der Hardware | Kein Bluetooth-Audio |
 | Audio | PCM5101A-DAC und APA2068-Verstärker | I2S-Ausgabe und digitale Lautstärke |
@@ -59,7 +60,7 @@ Die Herstellerunterlagen legen keinen eindeutigen Akkutyp für diesen Anschluss 
 
 ## Verwendete Signale
 
-Diese Belegung gilt für das unterstützte V1-Board. Es müssen für den normalen Betrieb keine dieser internen Verbindungen umverdrahtet werden.
+Diese Belegung gilt für beide Boardversionen. Es müssen für den normalen Betrieb keine dieser internen Verbindungen umverdrahtet werden.
 
 | Funktion | GPIOs |
 | --- | --- |

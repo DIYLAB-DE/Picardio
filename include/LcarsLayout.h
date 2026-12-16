@@ -33,14 +33,16 @@ namespace LcarsLayout
     constexpr Rect METERS{CONTENT_LEFT, 180, CONTENT_WIDTH, 26};
     constexpr Rect RADIO_LIST{CONTENT_LEFT, 212, 90, 50};
     constexpr Rect RADIO_FAVORITES{RADIO_LIST.x + RADIO_LIST.w + BUTTON_GAP, RADIO_LIST.y, RADIO_LIST.w, RADIO_LIST.h};
-    constexpr Rect SD_FILES{CONTENT_LEFT, 212, CONTENT_WIDTH - 2 * 44 - 2 * BUTTON_GAP, 50};
-    constexpr Rect SD_PAUSE{SD_FILES.x + SD_FILES.w + BUTTON_GAP, SD_FILES.y, 44, SD_FILES.h};
-    constexpr Rect SD_STOP{SD_PAUSE.x + SD_PAUSE.w + BUTTON_GAP, SD_PAUSE.y, 44, SD_PAUSE.h};
     constexpr Rect TRANSPORT[] = {
         {CONTENT_LEFT, 268, 52, 52},
         {CONTENT_LEFT + 52 + BUTTON_GAP, 268, CONTENT_WIDTH - 2 * 52 - 2 * BUTTON_GAP, 52},
         {CONTENT_RIGHT - 52, 268, 52, 52}
     };
+    constexpr int SD_KEY_WIDTH = (TRANSPORT[1].w - BUTTON_GAP) / 2; ///< Breite von Zufall und Pause, beide teilen sich die Breite der Play-Taste darunter
+    constexpr Rect SD_FILES{TRANSPORT[0].x, 212, TRANSPORT[0].w, 50}; ///< Die obere Reihe steht spaltengleich über den Wiedergabetasten
+    constexpr Rect SD_SHUFFLE{TRANSPORT[1].x, SD_FILES.y, SD_KEY_WIDTH, SD_FILES.h};
+    constexpr Rect SD_PAUSE{TRANSPORT[1].x + TRANSPORT[1].w - SD_KEY_WIDTH, SD_FILES.y, SD_KEY_WIDTH, SD_FILES.h};
+    constexpr Rect SD_STOP{TRANSPORT[2].x, SD_FILES.y, TRANSPORT[2].w, SD_FILES.h};
     constexpr Rect TRANSPORT_AREA{CONTENT_LEFT, 268, CONTENT_WIDTH, 52};
     constexpr int LIST_ROWS = 3;
     constexpr Rect LIST_TOOLS{CONTENT_LEFT, 68, CONTENT_WIDTH, 44};

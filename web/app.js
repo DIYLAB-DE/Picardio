@@ -71,6 +71,7 @@
       if (['sd.previous', 'sd.next'].includes(cmd)) e.disabled ||= !state?.trackCount;
       if (cmd === 'sd.play') e.disabled ||= !state?.trackCount && state?.source !== 1;
       if (cmd === 'sd.stop') e.disabled ||= state?.source !== 1 && state?.folderState !== 1;
+      if (cmd === 'sd.shuffle 1') e.disabled ||= state?.sdState !== 2;
       if (['radio.play', 'radio.previous', 'radio.next'].includes(cmd)) e.disabled ||= state?.stationState !== 1;
       if (cmd.startsWith('favorite ')) e.disabled ||= state?.stationSave === 1;
       if (cmd.startsWith('language ')) e.disabled ||= state?.languageState === 0 || state?.languageState === 2;
@@ -115,18 +116,21 @@
     const elapsed = state.source === 1 ? state.elapsed : 0, duration = state.source === 1 ? state.duration : 0;
     $('elapsed').textContent = time(elapsed); $('duration').textContent = duration ? time(duration) : '--:--';
     $('track-progress').max = duration || 1; $('track-progress').value = duration ? Math.min(elapsed, duration) : 0;
-    const folderKeys = ['', 'FolderLoading', 'FolderEmpty', 'NoDirectTracks', 'FileError', 'BrowserLimited'];
+    const folderKeys = ['', 'FolderLoading', 'FolderEmpty', 'NoDirectTracks', 'FileError', 'BrowserLimited', 'NoTracks'];
     $('folder-status').textContent = state.folderState ? t(folderKeys[state.folderState]) : state.trackCount ? (state.trackIndex + 1) + ' / ' + state.trackCount : '';
     document.querySelectorAll('.volume-value').forEach(e => { e.textContent = state.volume; });
     $('all-filter').classList.toggle('selected', !state.favorites); $('all-filter').setAttribute('aria-pressed', !state.favorites);
     $('favorite-filter').classList.toggle('selected', !!state.favorites); $('favorite-filter').setAttribute('aria-pressed', !!state.favorites);
     [0, 1].forEach(lang => { const e = $(lang ? 'language-en' : 'language-de'); e.classList.toggle('selected', language === lang); e.setAttribute('aria-pressed', language === lang); });
     $('language-status').textContent = state.languageState === 2 ? t('FavoriteSaving') : state.languageState === 3 ? t('WebSaved') : state.languageState === 4 ? t('FavoriteError') : '';
-    renderRepeat();
+    renderRepeat(); renderShuffle();
     renderStations(); renderEditor(); renderList(); renderFiles(); renderUpload(); enableControls();
   }
   function renderRepeat() {
     ['off', 'one', 'all'].forEach((name, index) => { const e = $('repeat-' + name); e.classList.toggle('selected', state.sdRepeat === index); e.setAttribute('aria-pressed', state.sdRepeat === index); });
+  }
+  function renderShuffle() {
+    ['off', 'on'].forEach((name, index) => { const e = $('shuffle-' + name); e.classList.toggle('selected', state.sdShuffle === index); e.setAttribute('aria-pressed', state.sdShuffle === index); });
   }
   function renderDisplay() {
     const valid = Number.isInteger(state?.brightness) && state.brightness >= 5 && state.brightness <= 100;

@@ -15,6 +15,7 @@
 #include "SdCoverService.h"
 #include "StringUtils.h"
 #include <esp_heap_caps.h>
+#include <esp_random.h>
 #include <cstdlib>
 #include <utility>
 #include <new>
@@ -26,6 +27,23 @@ namespace
     constexpr uint32_t MAX_SAMPLE_ENTRIES = 256;
     constexpr unsigned MAX_SAMPLE_DEPTH = 4;
     constexpr size_t SAMPLE_BYTES = 512;
+    constexpr unsigned RANDOM_ATTEMPTS = 12; ///< Neuanfänge der Zufallssuche in der Wurzel nach leeren Ordnern oder zu tiefen Wegen
+    constexpr unsigned RANDOM_DEPTH = 20;    ///< Tiefste Ordnerebene unter der Wurzel, die die Zufallssuche betritt
+
+    /** @brief Kartenzugriff eines Ordnerlesens im SD-Worker. Ein neuerer Auftrag derselben Art oder eine andere Karte bricht ab. */
+    class ScanAccess final : public SdDirectory::Access
+    {
+    public:
+        ScanAccess(SdService &service, const std::atomic<uint32_t> &current, uint32_t id, uint32_t generation)
+            : m_service(service), m_current(current), m_id(id), m_generation(generation) {}
+        void lock() override { m_service.lockIo(); }
+        void unlock() override { m_service.unlockIo(); vTaskDelay(pdMS_TO_TICKS(1)); }
+        bool cancelled() override { return m_current.load() != m_id || !m_service.mediaValid(m_generation); }
+    private:
+        SdService &m_service;
+        const std::atomic<uint32_t> &m_current;
+        uint32_t m_id, m_generation;
+    };
 
     bool sampleFile(const char *path, off_t size, uint32_t &sampleBytes)
     {
@@ -54,6 +72,8 @@ bool SdService::begin()
     m_status = xQueueCreate(1, sizeof(SdSnapshot));
     m_browseRequests = xQueueCreate(1, sizeof(BrowseRequest));
     m_browserStatus = xQueueCreate(1, sizeof(SdBrowserSnapshot));
+    m_randomRequests = xQueueCreate(1, sizeof(RandomRequest));
+    m_randomStatus = xQueueCreate(1, sizeof(SdRandomSnapshot));
     m_ioMutex = xSemaphoreCreateMutex();
     m_browserMutex = xSemaphoreCreateMutex();
     m_entries = static_cast<SdFileEntry *>(heap_caps_calloc(SdDirectory::MAX_ENTRIES, sizeof(SdFileEntry), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
@@ -64,7 +84,7 @@ bool SdService::begin()
     m_upload = new (std::nothrow) SdUploadService(*this);
     if (m_upload && !m_upload->begin()) { delete m_upload; m_upload = nullptr; }
     Serial.printf("SD UPLOAD service=%u\n", m_upload != nullptr);
-    if (m_requests && m_status && m_browseRequests && m_browserStatus && m_ioMutex && m_browserMutex && m_entries && m_work && xTaskCreatePinnedToCore(task, "picardio-sd", 8192, this, 1, nullptr, 0) == pdPASS)
+    if (m_requests && m_status && m_browseRequests && m_browserStatus && m_randomRequests && m_randomStatus && m_ioMutex && m_browserMutex && m_entries && m_work && xTaskCreatePinnedToCore(task, "picardio-sd", 8192, this, 1, nullptr, 0) == pdPASS)
         return true;
     if (m_requests)
         vQueueDelete(m_requests);
@@ -72,6 +92,8 @@ bool SdService::begin()
         vQueueDelete(m_status);
     if (m_browseRequests) vQueueDelete(m_browseRequests);
     if (m_browserStatus) vQueueDelete(m_browserStatus);
+    if (m_randomRequests) vQueueDelete(m_randomRequests);
+    if (m_randomStatus) vQueueDelete(m_randomStatus);
     if (m_ioMutex) vSemaphoreDelete(m_ioMutex);
     if (m_browserMutex) vSemaphoreDelete(m_browserMutex);
     free(m_entries); free(m_work);
@@ -81,7 +103,7 @@ bool SdService::begin()
     m_cover = nullptr;
     m_entries = m_work = nullptr;
     m_ioMutex = m_browserMutex = nullptr;
-    m_requests = m_status = m_browseRequests = m_browserStatus = nullptr;
+    m_requests = m_status = m_browseRequests = m_browserStatus = m_randomRequests = m_randomStatus = nullptr;
     return false;
 }
 
@@ -284,19 +306,7 @@ void SdService::run()
         if (xQueueReceive(m_browseRequests, &request, 0) == pdPASS && request.id == m_requestId.load() && mediaValid(request.generation))
         {
             const uint32_t started = millis();
-            class Access final : public SdDirectory::Access
-            {
-            public:
-                Access(SdService &service, std::atomic<uint32_t> &current, uint32_t id, uint32_t generation)
-                    : m_service(service), m_current(current), m_id(id), m_generation(generation) {}
-                void lock() override { m_service.lockIo(); }
-                void unlock() override { m_service.unlockIo(); vTaskDelay(pdMS_TO_TICKS(1)); }
-                bool cancelled() override { return m_current.load() != m_id || !m_service.mediaValid(m_generation); }
-            private:
-                SdService &m_service;
-                std::atomic<uint32_t> &m_current;
-                uint32_t m_id, m_generation;
-            } access(*this, m_requestId, request.id, request.generation);
+            ScanAccess access(*this, m_requestId, request.id, request.generation);
             const auto result = SdDirectory::scan(MOUNT_POINT, request.path, m_work, access);
             if (!access.cancelled())
             {
@@ -317,6 +327,22 @@ void SdService::run()
                 if (result.state == SdDirectory::State::Error) watch.failed();
             }
         }
+        RandomRequest random;
+        if (xQueueReceive(m_randomRequests, &random, 0) == pdPASS && random.id == m_randomId.load())
+        {
+            const uint32_t started = millis();
+            SdRandomSnapshot result;
+            result.requestId = random.id;
+            result.generation = random.generation;
+            result.state = mediaValid(random.generation) ? walkRandom(random, result.entry) : SdRandomSnapshot::State::Error;
+            // Eine abgebrochene Suche bleibt unveröffentlicht, der Auftraggeber wartet auf seine neuere Kennung.
+            if (result.state != SdRandomSnapshot::State::Searching && random.id == m_randomId.load())
+            {
+                xQueueOverwrite(m_randomStatus, &result);
+                Serial.printf("SD RANDOM id=%lu state=%u ms=%lu stack=%u path=%s\n", static_cast<unsigned long>(random.id), static_cast<unsigned>(result.state), static_cast<unsigned long>(millis() - started), static_cast<unsigned>(uxTaskGetStackHighWaterMark(nullptr)), result.state == SdRandomSnapshot::State::Found ? result.entry.path : "");
+            }
+            if (result.state == SdRandomSnapshot::State::Error && mediaValid(random.generation)) watch.failed();
+        }
         if (m_upload)
         {
             char changedFolder[256];
@@ -326,6 +352,33 @@ void SdService::run()
         if (m_cover) m_cover->process();
         vTaskDelay(pdMS_TO_TICKS(20));
     }
+}
+
+SdRandomSnapshot::State SdService::walkRandom(const RandomRequest &request, SdFileEntry &out)
+{
+    ScanAccess access(*this, m_randomId, request.id, request.generation);
+    char path[256];
+    for (unsigned attempt = 0; attempt < RANDOM_ATTEMPTS; ++attempt)
+    {
+        stringutils::safeCopyUtf8(path, "/");
+        // Jeder Eintrag eines Ordners hat dieselbe Chance, ein Ordner führt eine Ebene tiefer. Ein leerer Ordner beginnt den Weg neu.
+        for (unsigned depth = 0;; ++depth)
+        {
+            const auto result = SdDirectory::scan(MOUNT_POINT, path, m_work, access);
+            if (result.state == SdDirectory::State::Cancelled || access.cancelled()) return SdRandomSnapshot::State::Searching;
+            if (result.state == SdDirectory::State::Error) return SdRandomSnapshot::State::Error;
+            if (!result.count) break;
+            const SdFileEntry &entry = m_work[esp_random() % result.count];
+            if (!entry.directory)
+            {
+                out = entry;
+                return SdRandomSnapshot::State::Found;
+            }
+            if (depth == RANDOM_DEPTH) break;
+            stringutils::safeCopyUtf8(path, entry.path);
+        }
+    }
+    return SdRandomSnapshot::State::NotFound;
 }
 
 bool SdService::mediaValid(uint32_t generation) const
@@ -367,6 +420,28 @@ uint32_t SdService::browse(const char *path)
     stringutils::safeCopyUtf8(pending.path, path);
     xQueueOverwrite(m_browserStatus, &pending);
     return xQueueOverwrite(m_browseRequests, &request) == pdPASS ? request.id : 0;
+}
+
+uint32_t SdService::pickRandom()
+{
+    if (!m_randomRequests || !m_randomStatus || !m_ready.load()) return 0;
+    RandomRequest request{};
+    request.id = m_randomId.fetch_add(1) + 1;
+    if (!request.id) request.id = m_randomId.fetch_add(1) + 1;
+    request.generation = m_generation.load();
+    SdRandomSnapshot pending;
+    pending.state = SdRandomSnapshot::State::Searching;
+    pending.requestId = request.id;
+    pending.generation = request.generation;
+    xQueueOverwrite(m_randomStatus, &pending);
+    return xQueueOverwrite(m_randomRequests, &request) == pdPASS ? request.id : 0;
+}
+
+SdRandomSnapshot SdService::randomPick() const
+{
+    SdRandomSnapshot result;
+    if (m_randomStatus) xQueuePeek(m_randomStatus, &result, 0);
+    return result;
 }
 
 SdBrowserSnapshot SdService::browser() const
